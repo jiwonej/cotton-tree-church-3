@@ -94,32 +94,6 @@
     .nav-item { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); opacity: 0.9; transition: opacity 0.2s; cursor: pointer; }
     .nav-item:hover { opacity: 1; }
 
-    .dropdown { position: relative; }
-    .dropdown-toggle { display: flex; align-items: center; gap: 0.3rem; }
-    .dropdown-chevron { width: 10px; height: 6px; transition: transform 0.2s; }
-    .dropdown:hover .dropdown-chevron { transform: rotate(180deg); }
-
-    .dropdown-menu {
-      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-      background: var(--white); border-radius: 8px;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
-      padding: 1.5rem;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
-      min-width: 480px;
-      opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(8px);
-      transition: opacity 0.2s, transform 0.2s;
-      margin-top: 0.5rem;
-    }
-    .dropdown:hover .dropdown-menu { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-
-    .dropdown-item {
-      display: block; padding: 1rem; border-radius: 6px;
-      background: var(--gray-50); color: var(--brand-dark);
-      transition: background 0.2s;
-    }
-    .dropdown-item:hover { background: var(--gray-100); }
-    .dropdown-item-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-bottom: 0.2rem; }
-    .dropdown-item-name { font-size: 0.95rem; font-weight: 600; color: var(--brand-dark); }
 
     .nav-visit { margin-left: 0.5rem; background: var(--white); color: var(--brand-dark); }
     .nav-visit:hover { background: var(--brand-blue); color: var(--white); }
@@ -377,17 +351,7 @@
     <a href="/welcome" class="nav-item">Welcome</a>
     <a href="/ministry-team" class="nav-item">Ministry Team</a>
 
-    <div class="dropdown">
-      <div class="nav-item dropdown-toggle">
-        Worship &amp; Ministry
-        <svg class="dropdown-chevron" viewBox="0 0 14 8" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 7.66L.87 1.93 1.93.87 7 5.94l5.07-5.07 1.06 1.06L7 7.66Z" fill="currentColor"/></svg>
-      </div>
-      <div class="dropdown-menu">
-        <a href="/sermons" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Sermons</div></a>
-        <a href="/videos" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Videos</div></a>
-        <a href="/articles" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Articles</div></a>
-      </div>
-    </div>
+    <a href="/worship-ministry" class="nav-item">Worship &amp; Ministry</a>
 
     <a href="/nextgen" class="nav-item">Nextgen</a>
     <a href="/give" class="nav-item">Give</a>
@@ -405,10 +369,7 @@
 <div class="mobile-nav" id="mobileNav">
   <a href="/welcome" class="mobile-nav-link">Welcome</a>
   <a href="/ministry-team" class="mobile-nav-link">Ministry Team</a>
-  <div class="mobile-nav-link">Worship &amp; Ministry</div>
-  <a href="/sermons" class="mobile-nav-sub">Sermons</a>
-  <a href="/videos" class="mobile-nav-sub">Videos</a>
-  <a href="/articles" class="mobile-nav-sub">Articles</a>
+  <a href="/worship-ministry" class="mobile-nav-link">Worship &amp; Ministry</a>
   <a href="/nextgen" class="mobile-nav-link">Nextgen</a>
   <a href="/give" class="mobile-nav-link">Give</a>
   <div style="margin-top:2rem">
