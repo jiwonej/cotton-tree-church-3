@@ -17,6 +17,10 @@
       --brand-dark: #1a1a1a;
       --brand-navy: #0f1f35;
       --brand-blue: #1d5c8e;
+      --brand-blue-light: #2a7abf;
+      --warm-cream: #f8f3e6;
+      --warm-tan: #c9a96e;
+      --warm-tan-dark: #a07c3e;
       --gray-50: #f7f7f5;
       --gray-100: #eeeeec;
       --gray-200: #e0e0de;
@@ -46,8 +50,11 @@
     .wrapper { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
     .section { padding: 7.5rem 0; }
     .section.fill-light { background: var(--gray-50); }
+    .section.fill-cream { background: var(--warm-cream); }
     .section-eyebrow { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--brand-blue); margin-bottom: 1.25rem; opacity: 0.8; }
+    .section-eyebrow.light { color: rgba(255,255,255,0.6); opacity: 1; }
     .h1-large { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    .h2-section { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 
     /* ─── BUTTON ─── */
     .button {
@@ -67,6 +74,12 @@
     .button.small { padding: 0.6rem 1.25rem; font-size: 0.8rem; }
     .button.white { background: var(--white); color: var(--brand-dark); }
     .button.white:hover { background: var(--brand-blue); color: var(--white); }
+    .button.outline-white {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .button.outline-white:hover { background: var(--white); color: var(--brand-dark); }
 
     /* ─── NAV ─── */
     .navbar {
@@ -83,7 +96,6 @@
     .navbar.scrolled .button.nav-visit { background: var(--brand-dark); color: var(--white); }
     .navbar.scrolled .ham-line { background: var(--brand-dark); }
 
-    /* Interior page — always show white nav */
     .navbar.interior { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
     .navbar.interior .nav-logo-link { color: var(--brand-dark); }
     .navbar.interior .nav-item { color: var(--brand-dark); }
@@ -157,6 +169,263 @@
       margin-top: 4rem;
     }
 
+    /* ─── WORSHIP SERVICES ─── */
+    .worship-services { background: var(--warm-cream); }
+    .worship-header { text-align: center; margin-bottom: 3.5rem; }
+    .worship-subtitle {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      max-width: 480px;
+      margin: 1rem auto 0;
+      line-height: 1.7;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .services-divider {
+      background: var(--gray-200);
+      align-self: stretch;
+    }
+    .service-card {
+      padding: 2.5rem 3rem;
+      text-align: center;
+    }
+    .service-korean {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 0.25rem;
+    }
+    .service-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--warm-tan-dark);
+      margin-bottom: 1rem;
+    }
+    .service-time {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-navy);
+      line-height: 1;
+    }
+    .service-time-sub {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 0.35rem;
+    }
+
+    /* ─── LADIES COFFEE BREAK ─── */
+    .ladies-coffee { background: var(--brand-navy); }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .split-grid.reverse { direction: rtl; }
+    .split-grid.reverse > * { direction: ltr; }
+    .split-content {}
+    .split-content .section-eyebrow { color: var(--warm-tan); opacity: 1; }
+    .split-content .h2-section { color: var(--white); }
+    .split-content p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.72);
+      margin-top: 1.25rem;
+    }
+    .split-img-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+    .split-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .split-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(15,31,53,0.5));
+    }
+
+    /* ─── FRIDAY PRAYER ─── */
+    .friday-prayer { background: var(--white); }
+    .friday-header { margin-bottom: 3rem; }
+    .friday-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .friday-img-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      position: relative;
+    }
+    .friday-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .friday-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(29,92,142,0.3));
+    }
+    .friday-content {}
+    .friday-time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--warm-cream);
+      border: 1px solid rgba(160,124,62,0.25);
+      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--warm-tan-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+    .friday-prayers {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .prayer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .prayer-item:first-child { border-top: 1px solid var(--gray-100); }
+    .prayer-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+      letter-spacing: 0.08em;
+      min-width: 28px;
+      padding-top: 2px;
+    }
+    .prayer-text-ko {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brand-dark);
+      line-height: 1.4;
+    }
+    .prayer-text-en {
+      font-size: 0.82rem;
+      color: var(--gray-500);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── PILLAR MISSION ─── */
+    .pillar-mission {
+      background: var(--brand-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar-mission::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://placehold.co/1600x900/0f1f35/0f1f35') center/cover no-repeat;
+      opacity: 0.2;
+    }
+    .pillar-mission-inner { position: relative; z-index: 1; }
+    .pillar-header { text-align: center; margin-bottom: 3.5rem; }
+    .pillar-header .section-eyebrow { color: var(--warm-tan); opacity: 1; }
+    .pillar-header .h2-section { color: var(--white); }
+    .pillar-header .section-eyebrow-ko {
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.5rem;
+    }
+    .pillar-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .pillar-photo-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .pillar-photo {
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .pillar-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pillar-photo-tall { aspect-ratio: 3/4; }
+    .pillar-photo-wide { aspect-ratio: 4/3; }
+    .pillar-photo-sq { aspect-ratio: 1/1; }
+    .pillar-cta { text-align: center; }
+    .pillar-cta p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-section { background: var(--warm-cream); }
+    .contact-header { text-align: center; margin-bottom: 1rem; }
+    .contact-verse {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-bottom: 3.5rem;
+      line-height: 1.7;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .contact-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(160,124,62,0.15);
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--warm-cream);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .contact-icon svg { width: 20px; height: 20px; stroke: var(--warm-tan-dark); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--warm-tan-dark);
+      margin-bottom: 0.5rem;
+    }
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--brand-dark);
+      line-height: 1.6;
+    }
+    .contact-note {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 0.4rem;
+    }
+
     /* ─── INITIATIVES ─── */
     .initiatives-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3rem; }
     .initiative-card {
@@ -191,6 +460,8 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 991px) {
@@ -198,12 +469,24 @@
       .hamburger { display: flex; }
       .hero-list-grid { grid-template-columns: 1fr; }
       .hero-list-img-wrap { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-divider { height: 1px; width: 100%; }
+      .split-grid,
+      .split-grid.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2.5rem; }
+      .friday-layout { grid-template-columns: 1fr; }
+      .friday-img-wrap { aspect-ratio: 16/9; }
+      .pillar-photos { grid-template-columns: 1fr 1fr; }
+      .pillar-photo-col:last-child { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
       .initiatives-grid { grid-template-columns: repeat(3, 1fr); }
       .footer-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 600px) {
       .section { padding: 4rem 0; }
+      .service-card { padding: 1.75rem 1.5rem; }
       .initiatives-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillar-photos { grid-template-columns: 1fr; }
+      .pillar-photo-col:not(:first-child) { display: none; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-top { flex-direction: column; gap: 1.5rem; }
       .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
@@ -222,7 +505,7 @@
   </a>
 
   <div class="nav-links">
-    <a href="/welcome" class="nav-item">Welcome</a>
+    <a href="/index.html" class="nav-item">Welcome</a>
     <a href="/team.html" class="nav-item">Ministry Team</a>
     <a href="/worship-ministry.html" class="nav-item active">Worship &amp; Ministry</a>
     <a href="/nextgen.html" class="nav-item">Nextgen</a>
@@ -238,7 +521,7 @@
 
 <!-- Mobile Nav -->
 <div class="mobile-nav" id="mobileNav">
-  <a href="/welcome" class="mobile-nav-link">Welcome</a>
+  <a href="/index.html" class="mobile-nav-link">Welcome</a>
   <a href="/team.html" class="mobile-nav-link">Ministry Team</a>
   <a href="/worship-ministry.html" class="mobile-nav-link">Worship &amp; Ministry</a>
   <a href="/nextgen.html" class="mobile-nav-link">Nextgen</a>
@@ -268,7 +551,189 @@
   </div>
 </div>
 
-<!-- ─── INITIATIVES ─── -->
+<!-- ─── WORSHIP SERVICES ─── -->
+<section class="section worship-services fade-up">
+  <div class="wrapper">
+    <div class="worship-header">
+      <p class="section-eyebrow">소나무 예배</p>
+      <h2 class="h2-section">Somnamu Worship</h2>
+      <p class="worship-subtitle">부활하신 그리스도 예수의 역사를 경험하는 예배<br><span style="font-size:0.85rem; color:#aaa;">Worship that experiences the history of the risen Christ Jesus</span></p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-label">주일 예배 &mdash; Sunday Service</div>
+        <div class="service-korean">고백의 예배</div>
+        <div style="font-size:0.78rem; color:var(--gray-400); margin-bottom:1.5rem;">Worship of Confession</div>
+        <div class="service-time">11:00 AM</div>
+        <div class="service-time-sub">Sunday Morning</div>
+      </div>
+      <div class="services-divider"></div>
+      <div class="service-card">
+        <div class="service-label">수요예배 &mdash; Wednesday Service</div>
+        <div class="service-korean">화복의 예배</div>
+        <div style="font-size:0.78rem; color:var(--gray-400); margin-bottom:1.5rem;">Worship of Blessing</div>
+        <div class="service-time">7:30 PM</div>
+        <div class="service-time-sub">Wednesday Evening</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LADIES COFFEE BREAK ─── -->
+<section class="section ladies-coffee fade-up">
+  <div class="wrapper">
+    <div class="split-grid">
+      <div class="split-content">
+        <p class="section-eyebrow" style="color:var(--warm-tan); opacity:1;">Women&rsquo;s Ministry</p>
+        <h2 class="h2-section" style="color:var(--white);">Ladies Coffee<br>Break</h2>
+        <p>We invite ladies to pause, share a cup of coffee, and discover the beauty of God&rsquo;s Word together in a warm, welcoming space.</p>
+        <p style="margin-top:0.75rem;">It&rsquo;s a place to connect, ask questions, and grow in faith and friendship — discovering not only what the Bible says, but how deeply God cares for you.</p>
+      </div>
+      <div class="split-img-wrap">
+        <img
+          src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/coffee-shops-cover.jpg"
+          alt="Ladies Coffee Break"
+        />
+        <div class="split-img-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FRIDAY INTERCESSORY PRAYER ─── -->
+<section class="section friday-prayer fade-up">
+  <div class="wrapper">
+    <div class="friday-layout">
+      <div class="friday-img-wrap">
+        <img
+          src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/istock-000023191651-medium-1.jpg"
+          alt="Friday Prayer Ministry"
+        />
+        <div class="friday-img-overlay"></div>
+      </div>
+      <div class="friday-content">
+        <p class="section-eyebrow">금요 중보 기도 사역</p>
+        <h2 class="h2-section">Friday Intercessory<br>Prayer</h2>
+        <div class="friday-time-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          금요일 저녁 &mdash; Every Friday at 7:30 PM
+        </div>
+        <div class="friday-prayers">
+          <div class="prayer-item">
+            <span class="prayer-num">01</span>
+            <div>
+              <div class="prayer-text-ko">소나무 공동체를 향한 하나님의 비전을 발견하는 기도</div>
+              <div class="prayer-text-en">Prayer to discover God&rsquo;s vision for the Somnamu community</div>
+            </div>
+          </div>
+          <div class="prayer-item">
+            <span class="prayer-num">02</span>
+            <div>
+              <div class="prayer-text-ko">소나무 지체들을 세우는 중보 기도</div>
+              <div class="prayer-text-en">Intercessory prayer to build up the members of Somnamu</div>
+            </div>
+          </div>
+          <div class="prayer-item">
+            <span class="prayer-num">03</span>
+            <div>
+              <div class="prayer-text-ko">다음 세대를 세우는 중보 기도</div>
+              <div class="prayer-text-en">Intercessory prayer to build up the next generation</div>
+            </div>
+          </div>
+          <div class="prayer-item">
+            <span class="prayer-num">04</span>
+            <div>
+              <div class="prayer-text-ko">하나님 나라를 위한 중보 기도</div>
+              <div class="prayer-text-en">Intercessory prayer for the Kingdom of God</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PILLAR MISSION GROUP ─── -->
+<section class="section pillar-mission fade-up">
+  <div class="pillar-mission-inner wrapper">
+    <div class="pillar-header">
+      <p class="section-eyebrow" style="color:var(--warm-tan); opacity:1;">소나무 교회 선교</p>
+      <h2 class="h2-section" style="color:var(--white);">Pillar Mission Group</h2>
+      <p class="section-eyebrow-ko">Called to Mission</p>
+    </div>
+    <div class="pillar-photos">
+      <div class="pillar-photo-col">
+        <div class="pillar-photo pillar-photo-tall">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/20231223-150101_orig.jpg" alt="Pillar Mission" />
+        </div>
+        <div class="pillar-photo pillar-photo-wide">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/5-6_orig.jpeg" alt="Pillar Mission" />
+        </div>
+      </div>
+      <div class="pillar-photo-col">
+        <div class="pillar-photo pillar-photo-wide">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/img-4440_orig.jpg" alt="Pillar Mission" />
+        </div>
+        <div class="pillar-photo pillar-photo-sq" style="background:rgba(255,255,255,0.05); border-radius:6px; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem;">
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--warm-tan); margin-bottom:0.75rem;">Find out more</div>
+            <a href="https://pillarmissiongroup.wixsite.com/2024" target="_blank" class="button outline-white">Pillar Mission Group</a>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-photo-col">
+        <div class="pillar-photo pillar-photo-wide">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/20231223-103609_orig.jpg" alt="Pillar Mission" />
+        </div>
+        <div class="pillar-photo pillar-photo-tall">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/5-5-1_orig.jpeg" alt="Pillar Mission" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="section contact-section fade-up">
+  <div class="wrapper">
+    <div class="contact-header">
+      <p class="section-eyebrow">소나무 교회는 실제 여러분을 지서일로 환영합니다</p>
+      <h2 class="h2-section">Visit Us</h2>
+    </div>
+    <div class="contact-verse">
+      &ldquo;하나님은 영이시니 예배하는 자가 영과 진실로 예배할 지니라&rdquo;<br>
+      <span style="font-size:0.8rem; color:var(--gray-400);">God is Spirit, and his worshipers must worship in the Spirit and in truth. &mdash; John 4:24</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-label">Address</div>
+        <div class="contact-value">340 W Commonwealth Ave<br>Fullerton, CA 92832</div>
+        <div class="contact-note">Parking lot in the back<br>(behind Boys &amp; Girls Club)</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.8 1.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.32-1.32a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">626.688.9895</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">somnamu@somnamu.org</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OUR INITIATIVES ─── -->
 <div class="section fill-light fade-up">
   <div class="wrapper">
     <div style="text-align:center; margin-bottom:0">
