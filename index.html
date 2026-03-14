@@ -200,9 +200,12 @@
     .hero-play-circle svg { width: 14px; height: 14px; fill: var(--brand-dark); margin-left: 2px; }
 
     /* ─── WELCOME SECTION ─── */
-    .welcome-section { padding: 6rem 0; }
-    .welcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-    .section-eyebrow { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-600); margin-bottom: 1rem; }
+    .welcome-section { padding: 8rem 0; background: var(--white); }
+    .welcome-grid { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 780px; margin: 0 auto; }
+    .welcome-divider { width: 40px; height: 2px; background: var(--brand-blue); margin: 2rem auto; opacity: 0.5; }
+    .welcome-korean { font-size: 1rem; line-height: 2; color: var(--gray-600); letter-spacing: 0.01em; margin-top: 0; }
+    .welcome-korean span { display: block; }
+    .section-eyebrow { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--brand-blue); margin-bottom: 1.25rem; opacity: 0.8; }
     .h1-large { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
     .h1-large.white { color: var(--white); }
 
@@ -443,7 +446,7 @@
             </div>
           </div>
           <p class="hero-sub">Fullerton, CA  ·  Sundays  ·  11:00 AM</p>
-          <div class="button-group" style="margin-top:1.5rem">
+          <div class="button-group" style="margin-top:1.5rem; justify-content:center;">
             <a href="/visit" class="button white">Visit Us</a>
             <a href="/get-involved" class="button white ghost">Learn More</a>
           </div>
@@ -461,13 +464,12 @@
       <div>
         <p class="section-eyebrow">Welcome to Cotton Tree Church</p>
         <h2 class="h1-large">We are a God centered family in Christ, bearing the truth and growing together on the journey of faith.</h2>
-        <div class="button-group" style="margin-top:1.5rem">
-          <a href="/visit" class="button">Visit</a>
-          <a href="/about" class="button ghost">About Us</a>
-        </div>
-      </div>
-      <div>
-        <img src="https://placehold.co/600x400/e8e4dc/a8a49c?text=Community+Gathering" alt="Cotton Tree Church community" style="border-radius:8px; width:100%;" />
+        <div class="welcome-divider"></div>
+        <p class="welcome-korean">
+          <span>솜나무 교회는</span>
+          <span>예수 그리스도의 마음으로 한 영혼을 귀하게 여기며 한 가족 공동체로</span>
+          <span>진리 안에서 믿음의 길을 함께 걸어갑니다</span>
+        </p>
       </div>
     </div>
   </div>
