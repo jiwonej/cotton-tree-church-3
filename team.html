@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ministry Team | Cotton Tree Church</title>
+  <meta name="description" content="Meet the Cotton Tree Church ministry team — here to serve you and to equip you to love God and love one another." />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --black: #000000;
+      --brand-dark: #1a1a1a;
+      --brand-navy: #0f1f35;
+      --brand-blue: #1d5c8e;
+      --gray-50: #f7f7f5;
+      --gray-100: #eeeeec;
+      --gray-200: #e0e0de;
+      --gray-400: #999999;
+      --gray-500: #777777;
+      --gray-600: #555555;
+      --text-dark: #1a1a1a;
+      --text-light: rgba(255,255,255,0.85);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ─── UTILITIES ─── */
+    .wrapper { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-eyebrow { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--brand-blue); margin-bottom: 1.25rem; opacity: 0.8; }
+
+    /* ─── BUTTON ─── */
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      background: var(--brand-dark); color: var(--white);
+    }
+    .button:hover { background: var(--brand-blue); }
+    .button.white { background: var(--white); color: var(--brand-dark); }
+    .button.white:hover { background: var(--brand-blue); color: var(--white); }
+    .button.ghost { background: transparent; border-color: rgba(255,255,255,0.6); color: var(--white); }
+    .button.ghost:hover { background: var(--white); color: var(--brand-dark); }
+    .button.small { padding: 0.6rem 1.25rem; font-size: 0.8rem; }
+    .button-group { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    /* ─── NAV ─── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: transparent;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: background 0.3s ease;
+    }
+    .navbar.scrolled { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+    .navbar.scrolled .nav-logo-link { color: var(--brand-dark); }
+    .navbar.scrolled .nav-item { color: var(--brand-dark); }
+    .navbar.scrolled .button.nav-visit { background: var(--brand-dark); color: var(--white); }
+    .navbar.scrolled .ham-line { background: var(--brand-dark); }
+
+    /* Force scrolled state on interior page */
+    .navbar.interior { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+    .navbar.interior .nav-logo-link { color: var(--brand-dark); }
+    .navbar.interior .nav-item { color: var(--brand-dark); }
+    .navbar.interior .button.nav-visit { background: var(--brand-dark); color: var(--white); }
+    .navbar.interior .ham-line { background: var(--brand-dark); }
+
+    .nav-logo-link { display: flex; align-items: center; gap: 0.75rem; color: var(--brand-dark); }
+    .nav-logo-mark { width: 40px; height: 40px; flex-shrink: 0; }
+    .nav-wordmark { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-item { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-dark); opacity: 0.85; transition: opacity 0.2s; cursor: pointer; }
+    .nav-item:hover { opacity: 1; }
+    .nav-item.active { opacity: 1; border-bottom: 2px solid var(--brand-blue); padding-bottom: 2px; }
+
+    .dropdown { position: relative; }
+    .dropdown-toggle { display: flex; align-items: center; gap: 0.3rem; }
+    .dropdown-chevron { width: 10px; height: 6px; transition: transform 0.2s; }
+    .dropdown:hover .dropdown-chevron { transform: rotate(180deg); }
+    .dropdown-menu {
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      background: var(--white); border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      min-width: 480px;
+      opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .dropdown:hover .dropdown-menu { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .dropdown-item { display: block; padding: 1rem; border-radius: 6px; background: var(--gray-50); color: var(--brand-dark); transition: background 0.2s; }
+    .dropdown-item:hover { background: var(--gray-100); }
+    .dropdown-item-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-bottom: 0.2rem; }
+    .dropdown-item-name { font-size: 0.95rem; font-weight: 600; }
+
+    .nav-visit { margin-left: 0.5rem; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; }
+    .ham-line { width: 24px; height: 2px; background: var(--brand-dark); transition: all 0.3s; }
+
+    .mobile-nav {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: var(--brand-navy); color: var(--white);
+      display: flex; flex-direction: column;
+      padding: 6rem 2rem 2rem;
+      transform: translateX(100%); transition: transform 0.35s ease;
+      overflow-y: auto;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav-link { font-size: 1.5rem; font-weight: 600; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--white); }
+    .mobile-nav-sub { font-size: 0.9rem; padding: 0.4rem 1rem; opacity: 0.7; color: var(--white); }
+    .mobile-nav-sub:hover { opacity: 1; }
+
+    /* ─── HERO LIST PAGE ─── */
+    .hero-list {
+      padding-top: 72px; /* nav height */
+      background: var(--white);
+      overflow: hidden;
+    }
+    .hero-list-inner {
+      padding: 5rem 0 0;
+    }
+    .hero-list-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 4rem;
+      align-items: flex-end;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .hero-list-heading {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      color: var(--brand-dark);
+    }
+    .hero-list-img-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+    .hero-list-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-list-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(29,92,142,0.15), transparent);
+    }
+    .hero-list-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--gray-200);
+      margin-top: 4rem;
+    }
+
+    /* ─── FILTER SECTION ─── */
+    .filter-section {
+      padding: 2.5rem 0;
+      background: var(--white);
+    }
+    .filter-bar {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-input-wrap svg {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; fill: none; stroke: var(--gray-400); stroke-width: 2;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      font-size: 0.875rem;
+      font-family: inherit;
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      background: var(--gray-50);
+      color: var(--brand-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--brand-blue); }
+    .search-input::placeholder { color: var(--gray-400); }
+
+    .filter-dropdown {
+      position: relative;
+    }
+    .filter-dropdown-toggle {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      background: var(--gray-50);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-dark);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .filter-dropdown-toggle:hover { background: var(--gray-100); }
+    .filter-dropdown-toggle svg { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 0.2s; }
+    .filter-dropdown.open .filter-dropdown-toggle svg { transform: rotate(180deg); }
+
+    .filter-dropdown-list {
+      position: absolute; top: calc(100% + 4px); left: 0;
+      background: var(--white); border-radius: 6px;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      padding: 0.5rem;
+      min-width: 180px;
+      z-index: 100;
+      opacity: 0; pointer-events: none; transform: translateY(6px);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .filter-dropdown.open .filter-dropdown-list { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .filter-option {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background 0.15s;
+    }
+    .filter-option:hover { background: var(--gray-50); }
+    .filter-option input[type="checkbox"] { accent-color: var(--brand-blue); width: 14px; height: 14px; cursor: pointer; }
+    .filter-option-label { color: var(--brand-dark); font-weight: 500; }
+
+    .filter-reset {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--gray-500);
+      cursor: pointer;
+      padding: 0.75rem 0.5rem;
+      transition: color 0.2s;
+      white-space: nowrap;
+      border: none; background: none; font-family: inherit;
+    }
+    .filter-reset:hover { color: var(--brand-dark); }
+    .filter-reset svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    .filter-meta {
+      margin-top: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .filter-count {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+    }
+    .filter-count strong { color: var(--brand-dark); font-weight: 600; }
+
+    /* Active filter tags */
+    .filter-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .filter-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 100px;
+      background: var(--brand-navy);
+      color: var(--white);
+      font-size: 0.75rem; font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-tag svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+    .filter-tag:hover { background: var(--brand-blue); }
+
+    /* ─── TEAM GRID ─── */
+    .team-section { padding: 0 0 7.5rem; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .team-card { cursor: default; }
+    .team-card-photo-wrap {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      background: var(--gray-100);
+      position: relative;
+    }
+    .team-card-photo {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.35s ease;
+    }
+    .team-card:hover .team-card-photo { transform: scale(1.06); }
+
+    .team-card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      line-height: 1.25;
+      margin-bottom: 0.2rem;
+    }
+    .team-card-role {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gray-500);
+      margin-bottom: 0.65rem;
+    }
+    .team-card-email {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--brand-dark);
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .team-card-email:hover { color: var(--brand-blue); }
+    .team-card-email svg { width: 11px; height: 8px; flex-shrink: 0; }
+
+    /* No-results state */
+    .no-results {
+      display: none;
+      padding: 4rem 0;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+    .no-results.visible { display: block; }
+    .no-results-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; }
+    .no-results-text { font-size: 1.1rem; font-weight: 600; color: var(--gray-500); }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      background: var(--brand-navy);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(29,92,142,0.4), transparent 60%);
+    }
+    .cta-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 4rem; align-items: center;
+    }
+    .cta-heading {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .cta-sub {
+      margin-top: 0.75rem;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+    }
+    .cta-actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .cta-right { text-align: right; }
+    .cta-follow-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 0.75rem; }
+    .social-icons { display: flex; gap: 1rem; justify-content: flex-end; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .social-link:hover { background: rgba(255,255,255,0.25); }
+    .social-link svg { width: 16px; height: 16px; fill: var(--white); }
+
+    /* ─── FOOTER ─── */
+    .footer { background: var(--brand-navy); border-top: 1px solid rgba(255,255,255,0.06); color: var(--white); padding: 5rem 0 2rem; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; }
+    .footer-logo-mark { width: 60px; height: 60px; }
+    .footer-tagline { font-size: 0.9rem; opacity: 0.6; margin-top: 0.5rem; max-width: 200px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-col-header { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.45); margin-bottom: 1rem; }
+    .footer-link { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.5rem; transition: color 0.2s; }
+    .footer-link:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .footer-social-links { display: flex; gap: 1rem; }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in:nth-child(2) { transition-delay: 0.05s; }
+    .fade-in:nth-child(3) { transition-delay: 0.1s; }
+    .fade-in:nth-child(4) { transition-delay: 0.15s; }
+    .fade-in:nth-child(5) { transition-delay: 0.2s; }
+    .fade-in:nth-child(6) { transition-delay: 0.25s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 991px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-list-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-list-img-wrap { max-width: 480px; }
+      .team-grid { grid-template-columns: repeat(3, 1fr); }
+      .cta-grid { grid-template-columns: 1fr; }
+      .cta-right { text-align: left; }
+      .social-icons { justify-content: flex-start; }
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-list-heading { font-size: 2.75rem; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .search-input-wrap { min-width: auto; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { flex-direction: column; gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar interior" id="navbar">
+  <a href="/" class="nav-logo-link">
+    <svg class="nav-logo-mark" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 1L38 11.5V34.5L20 45L2 34.5V11.5L20 1Z" fill="currentColor" opacity="0.9"/>
+    </svg>
+    <div class="nav-wordmark">Cotton Tree<br>Church</div>
+  </a>
+
+  <div class="nav-links">
+    <a href="/welcome" class="nav-item">Welcome</a>
+    <a href="/team.html" class="nav-item active">Ministry Team</a>
+    <div class="dropdown">
+      <div class="nav-item dropdown-toggle">
+        Worship &amp; Ministry
+        <svg class="dropdown-chevron" viewBox="0 0 14 8" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 7.66L.87 1.93 1.93.87 7 5.94l5.07-5.07 1.06 1.06L7 7.66Z" fill="currentColor"/></svg>
+      </div>
+      <div class="dropdown-menu">
+        <a href="/sermons" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Sermons</div></a>
+        <a href="/videos" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Videos</div></a>
+        <a href="/articles" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Articles</div></a>
+      </div>
+    </div>
+    <a href="/nextgen" class="nav-item">Nextgen</a>
+    <a href="/give" class="nav-item">Give</a>
+    <a href="/visit" class="button small nav-visit">Visit</a>
+  </div>
+
+  <div class="hamburger" id="hamBtn" onclick="toggleMobileNav()">
+    <div class="ham-line"></div>
+    <div class="ham-line"></div>
+    <div class="ham-line"></div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="/welcome" class="mobile-nav-link">Welcome</a>
+  <a href="/team.html" class="mobile-nav-link">Ministry Team</a>
+  <div class="mobile-nav-link">Worship &amp; Ministry</div>
+  <a href="/sermons" class="mobile-nav-sub">Sermons</a>
+  <a href="/videos" class="mobile-nav-sub">Videos</a>
+  <a href="/articles" class="mobile-nav-sub">Articles</a>
+  <a href="/nextgen" class="mobile-nav-link">Nextgen</a>
+  <a href="/give" class="mobile-nav-link">Give</a>
+  <div style="margin-top:2rem">
+    <a href="/visit" class="button white">Visit</a>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<div class="hero-list">
+  <div class="hero-list-inner">
+    <div class="hero-list-grid">
+      <div>
+        <p class="section-eyebrow">솜나무 교회</p>
+        <h1 class="hero-list-heading">Meet Our<br>Ministry<br>Team</h1>
+      </div>
+      <div class="hero-list-img-wrap">
+        <img
+          src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20241103-151707308.jpg?1734480471"
+          alt="Cotton Tree Church ministry team"
+          class="hero-list-img"
+        />
+        <div class="hero-list-img-overlay"></div>
+      </div>
+    </div>
+    <div class="hero-list-divider"></div>
+  </div>
+</div>
+
+<!-- ─── FILTER + TEAM ─── -->
+<div class="filter-section">
+  <div class="wrapper">
+    <div class="filter-bar">
+      <!-- Search -->
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search by name or role"
+          oninput="filterTeam()"
+        />
+      </div>
+
+      <!-- Role filter -->
+      <div class="filter-dropdown" id="roleDropdown">
+        <button class="filter-dropdown-toggle" onclick="toggleDropdown('roleDropdown')">
+          Role
+          <svg viewBox="0 0 14 8"><path d="M1 1l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="filter-dropdown-list">
+          <label class="filter-option">
+            <input type="checkbox" value="Leadership" onchange="filterTeam()" class="role-filter" />
+            <span class="filter-option-label">Leadership</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" value="Worship" onchange="filterTeam()" class="role-filter" />
+            <span class="filter-option-label">Worship</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" value="Education" onchange="filterTeam()" class="role-filter" />
+            <span class="filter-option-label">Education</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <button class="filter-reset" onclick="resetFilters()">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Reset All
+      </button>
+    </div>
+
+    <!-- Active filter tags -->
+    <div class="filter-tags" id="filterTags"></div>
+
+    <!-- Result count -->
+    <div class="filter-meta">
+      <div class="filter-count">Showing <strong id="resultCount">6</strong> of <strong>6</strong> team members</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TEAM GRID ─── -->
+<div class="team-section">
+  <div class="wrapper">
+    <div class="team-grid" id="teamGrid">
+
+      <!-- Sang Hyun Um -->
+      <div class="team-card fade-in" data-name="Sang Hyun Um" data-role="Lead Pastor" data-category="Leadership">
+        <div class="team-card-photo-wrap">
+          <img
+            src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20241113-114907476-01.jpg?1731530390"
+            alt="Sang Hyun Um"
+            class="team-card-photo"
+          />
+        </div>
+        <div class="team-card-name">Sang Hyun Um</div>
+        <div class="team-card-role">Lead Pastor</div>
+        <a href="mailto:pastor@cottontreedchurch.org" class="team-card-email">
+          Email
+          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <!-- Sam Choe -->
+      <div class="team-card fade-in" data-name="Sam Choe" data-role="Teaching Pastor" data-category="Leadership">
+        <div class="team-card-photo-wrap">
+          <img
+            src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20241103-145550609-01.jpg?1731530829"
+            alt="Sam Choe"
+            class="team-card-photo"
+          />
+        </div>
+        <div class="team-card-name">Sam Choe</div>
+        <div class="team-card-role">Teaching Pastor</div>
+        <a href="mailto:sam@cottontreedchurch.org" class="team-card-email">
+          Email
+          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <!-- Lauren Kim -->
+      <div class="team-card fade-in" data-name="Lauren Kim" data-role="Director of Education" data-category="Education">
+        <div class="team-card-photo-wrap">
+          <img
+            src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20241113-114907476-02.jpg?1761069574"
+            alt="Lauren Kim"
+            class="team-card-photo"
+          />
+        </div>
+        <div class="team-card-name">Lauren Kim</div>
+        <div class="team-card-role">Director of Education</div>
+        <a href="mailto:education@cottontreedchurch.org" class="team-card-email">
+          Email
+          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <!-- Julia Choe -->
+      <div class="team-card fade-in" data-name="Julia Choe" data-role="Worship Director" data-category="Worship">
+        <div class="team-card-photo-wrap">
+          <img
+            src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20241103-145550609-02.jpg?1731530707"
+            alt="Julia Choe"
+            class="team-card-photo"
+          />
+        </div>
+        <div class="team-card-name">Julia Choe</div>
+        <div class="team-card-role">Worship Director</div>
+        <a href="mailto:worship@cottontreedchurch.org" class="team-card-email">
+          Email
+          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <!-- Khanh Duong -->
+      <div class="team-card fade-in" data-name="Khanh Duong" data-role="Worship Leader" data-category="Worship">
+        <div class="team-card-photo-wrap">
+          <img
+            src="https://www.somnamu.org/uploads/5/9/2/3/59236071/editor/kakaotalk-20241113-122155355.jpg?1731530712"
+            alt="Khanh Duong"
+            class="team-card-photo"
+          />
+        </div>
+        <div class="team-card-name">Khanh Duong</div>
+        <div class="team-card-role">Worship Leader</div>
+        <a href="mailto:worship@cottontreedchurch.org" class="team-card-email">
+          Email
+          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <!-- Samuel Lee -->
+      <div class="team-card fade-in" data-name="Samuel Lee" data-role="Worship Leader" data-category="Worship">
+        <div class="team-card-photo-wrap">
+          <img
+            src="https://www.somnamu.org/uploads/5/9/2/3/59236071/kakaotalk-20251019-131645092_orig.jpg"
+            alt="Samuel Lee"
+            class="team-card-photo"
+          />
+        </div>
+        <div class="team-card-name">Samuel Lee</div>
+        <div class="team-card-role">Worship Leader</div>
+        <a href="mailto:worship@cottontreedchurch.org" class="team-card-email">
+          Email
+          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+    </div><!-- /.team-grid -->
+
+    <!-- No results -->
+    <div id="noResults" class="no-results">
+      <div class="no-results-icon">◎</div>
+      <div class="no-results-text">No team members match your search. Please try different keywords or filters.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── CTA SECTION ─── -->
+<section class="cta-section">
+  <div class="wrapper">
+    <div class="cta-grid">
+      <div>
+        <h2 class="cta-heading">Want to get connected at Cotton Tree Church?</h2>
+        <p class="cta-sub">Check out upcoming opportunities to grow in faith and serve alongside our community.</p>
+        <div class="cta-actions">
+          <a href="/get-involved" class="button white">Get Involved</a>
+          <a href="/visit" class="button ghost">Plan a Visit</a>
+        </div>
+      </div>
+      <div class="cta-right">
+        <div class="cta-follow-label">Follow us</div>
+        <div class="social-icons">
+          <a href="https://www.facebook.com" target="_blank" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://www.youtube.com" target="_blank" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="wrapper">
+    <div class="footer-top">
+      <div>
+        <svg class="footer-logo-mark" viewBox="0 0 60 69" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 1.5L58 17.25V50.75L30 67.5L2 50.75V17.25L30 1.5Z" fill="rgba(255,255,255,0.9)"/>
+        </svg>
+        <div class="footer-tagline">Cotton Tree Church — Loving One Soul at a Time</div>
+      </div>
+      <div class="footer-social-links">
+        <a href="https://www.facebook.com" target="_blank" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <div class="footer-col-header">Church</div>
+        <a href="/about" class="footer-link">About Us</a>
+        <a href="/team" class="footer-link">Our Team</a>
+        <a href="/give" class="footer-link">Give</a>
+        <a href="/visit" class="footer-link">Visit</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Locations</div>
+        <a href="/locations/city-centre" class="footer-link">City Centre</a>
+        <a href="/locations/north" class="footer-link">North</a>
+        <a href="/locations/east" class="footer-link">East</a>
+        <a href="/locations/south" class="footer-link">South</a>
+        <a href="/locations/online" class="footer-link">Online</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Get Involved</div>
+        <a href="/get-involved#classes" class="footer-link">Classes</a>
+        <a href="/get-involved#events" class="footer-link">Events</a>
+        <a href="/get-involved#groups" class="footer-link">Groups</a>
+        <a href="/get-involved#mission-trips" class="footer-link">Mission Trips</a>
+        <a href="/get-involved#volunteer" class="footer-link">Volunteer</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Media</div>
+        <a href="/sermons" class="footer-link">Sermons</a>
+        <a href="/videos" class="footer-link">Videos</a>
+        <a href="/music" class="footer-link">Music</a>
+        <a href="/podcasts" class="footer-link">Podcasts</a>
+        <a href="/articles" class="footer-link">Articles</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Ministries</div>
+        <a href="/ministries/kids" class="footer-link">Kids</a>
+        <a href="/ministries/students" class="footer-link">Students</a>
+        <a href="/ministries/college" class="footer-link">College</a>
+        <a href="/ministries/womens" class="footer-link">Women's</a>
+        <a href="/ministries/mens" class="footer-link">Men's</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Connect</div>
+        <a href="/initiative/counseling" class="footer-link">Counseling</a>
+        <a href="/initiative/creative" class="footer-link">Creative Arts</a>
+        <a href="/initiative/for-the-city" class="footer-link">For the City</a>
+        <a href="/initiative/for-the-nations" class="footer-link">For the Nations</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; <span id="year"></span> Cotton Tree Church. All rights reserved.</div>
+      <div style="display:flex; gap:1.5rem">
+        <a href="/privacy" class="footer-link" style="margin:0; font-size:0.78rem">Privacy Policy</a>
+        <a href="/terms" class="footer-link" style="margin:0; font-size:0.78rem">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ─── MOBILE NAV ─── */
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    const nav = document.getElementById('mobileNav');
+    const btn = document.getElementById('hamBtn');
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+
+  /* ─── FILTER DROPDOWN TOGGLE ─── */
+  function toggleDropdown(id) {
+    const el = document.getElementById(id);
+    const wasOpen = el.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.filter-dropdown').forEach(d => d.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.filter-dropdown')) {
+      document.querySelectorAll('.filter-dropdown').forEach(d => d.classList.remove('open'));
+    }
+  });
+
+  /* ─── FILTER LOGIC ─── */
+  function filterTeam() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const checkedRoles = [...document.querySelectorAll('.role-filter:checked')].map(c => c.value.toLowerCase());
+
+    const cards = document.querySelectorAll('.team-card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const name = card.dataset.name.toLowerCase();
+      const role = card.dataset.role.toLowerCase();
+      const category = card.dataset.category.toLowerCase();
+
+      const matchesSearch = !query || name.includes(query) || role.includes(query);
+      const matchesRole = checkedRoles.length === 0 || checkedRoles.some(r => category.includes(r.toLowerCase()));
+
+      if (matchesSearch && matchesRole) {
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.getElementById('resultCount').textContent = visible;
+    document.getElementById('noResults').classList.toggle('visible', visible === 0);
+
+    updateFilterTags();
+  }
+
+  function updateFilterTags() {
+    const tags = document.getElementById('filterTags');
+    tags.innerHTML = '';
+    const checked = [...document.querySelectorAll('.role-filter:checked')];
+    checked.forEach(cb => {
+      const tag = document.createElement('div');
+      tag.className = 'filter-tag';
+      tag.innerHTML = cb.value + ' <svg viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      tag.onclick = () => { cb.checked = false; filterTeam(); };
+      tags.appendChild(tag);
+    });
+  }
+
+  function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.querySelectorAll('.role-filter').forEach(cb => cb.checked = false);
+    filterTeam();
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+  /* ─── FOOTER YEAR ─── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
