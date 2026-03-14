@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cotton Tree Church</title>
+  <meta name="description" content="Cotton Tree Church is one church gathering in multiple locations to worship Jesus and make His name known in our city and world." />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --black: #000000;
+      --brand-dark: #1a1a1a;
+      --brand-navy: #0f1f35;
+      --brand-blue: #1d5c8e;
+      --gray-50: #f7f7f5;
+      --gray-100: #eeeeec;
+      --gray-400: #999999;
+      --gray-600: #555555;
+      --text-dark: #1a1a1a;
+      --text-light: rgba(255,255,255,0.85);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ─── UTILITIES ─── */
+    .wrapper { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section { padding: 7.5rem 0; }
+    .section.fill-light { background: var(--gray-50); }
+    .section.dark { background: var(--brand-navy); color: var(--white); }
+    .button-group { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .button { background: var(--brand-dark); color: var(--white); }
+    .button:hover { background: var(--brand-blue); }
+    .button.white { background: var(--white); color: var(--brand-dark); }
+    .button.white:hover { background: var(--brand-blue); color: var(--white); }
+    .button.ghost { background: transparent; border-color: var(--brand-dark); color: var(--brand-dark); }
+    .button.ghost:hover { background: var(--brand-dark); color: var(--white); }
+    .button.white.ghost { background: transparent; border-color: rgba(255,255,255,0.7); color: var(--white); }
+    .button.white.ghost:hover { background: var(--white); color: var(--brand-dark); }
+    .button.small { padding: 0.6rem 1.25rem; font-size: 0.8rem; }
+
+    /* ─── NAV ─── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: transparent;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: background 0.3s ease;
+    }
+    .navbar.scrolled { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+    .navbar.scrolled .nav-logo { color: var(--brand-dark); }
+    .navbar.scrolled .nav-item { color: var(--brand-dark); }
+    .navbar.scrolled .button.nav-visit { background: var(--brand-dark); color: var(--white); }
+    .navbar.scrolled .ham-line { background: var(--brand-dark); }
+
+    .nav-logo-link { display: flex; align-items: center; gap: 0.75rem; color: var(--white); }
+    .nav-logo-mark {
+      width: 40px; height: 40px; flex-shrink: 0;
+    }
+    .nav-wordmark { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-item { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); opacity: 0.9; transition: opacity 0.2s; cursor: pointer; }
+    .nav-item:hover { opacity: 1; }
+
+    .dropdown { position: relative; }
+    .dropdown-toggle { display: flex; align-items: center; gap: 0.3rem; }
+    .dropdown-chevron { width: 10px; height: 6px; transition: transform 0.2s; }
+    .dropdown:hover .dropdown-chevron { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      background: var(--white); border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      min-width: 480px;
+      opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .dropdown:hover .dropdown-menu { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+
+    .dropdown-item {
+      display: block; padding: 1rem; border-radius: 6px;
+      background: var(--gray-50); color: var(--brand-dark);
+      transition: background 0.2s;
+    }
+    .dropdown-item:hover { background: var(--gray-100); }
+    .dropdown-item-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-bottom: 0.2rem; }
+    .dropdown-item-name { font-size: 0.95rem; font-weight: 600; color: var(--brand-dark); }
+
+    .nav-visit { margin-left: 0.5rem; background: var(--white); color: var(--brand-dark); }
+    .nav-visit:hover { background: var(--brand-blue); color: var(--white); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; }
+    .ham-line { width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: var(--brand-navy); color: var(--white);
+      display: flex; flex-direction: column;
+      padding: 6rem 2rem 2rem;
+      transform: translateX(100%); transition: transform 0.35s ease;
+      overflow-y: auto;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav-link { font-size: 1.5rem; font-weight: 600; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .mobile-nav-sub { font-size: 0.9rem; padding: 0.4rem 1rem; opacity: 0.7; }
+    .mobile-nav-sub:hover { opacity: 1; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: flex-end;
+      padding-bottom: 6rem;
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://placehold.co/1920x1080/0f1f35/0f1f35') center/cover no-repeat;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://cdn.prod.website-files.com/60ec2af571038318963f25b5/64f90a011ade9af6a633283f_home-hero-slide-1.webp') center/cover no-repeat;
+      opacity: 0.55;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,20,40,0.9) 0%, rgba(10,20,40,0.4) 50%, rgba(10,20,40,0.3) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; width: 100%; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 3rem; align-items: flex-end;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+
+    .hero-eyebrow { font-size: 5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.0; }
+    .hero-title-cycle { overflow: hidden; height: 5rem; }
+    .hero-cycle-track {
+      display: flex; flex-direction: column;
+      animation: cycleText 6s steps(1) infinite;
+    }
+    .hero-cycle-item { height: 5rem; display: flex; align-items: center; font-size: 5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.0; }
+    @keyframes cycleText {
+      0%   { transform: translateY(0); }
+      33%  { transform: translateY(-5rem); }
+      66%  { transform: translateY(-10rem); }
+    }
+
+    .hero-sub { margin-top: 1rem; font-size: 1rem; opacity: 0.85; max-width: 420px; }
+
+    .hero-sermon-card {
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px; overflow: hidden; width: 280px;
+      text-decoration: none; color: var(--white);
+      transition: background 0.2s;
+    }
+    .hero-sermon-card:hover { background: rgba(255,255,255,0.15); }
+    .hero-sermon-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; padding: 0.75rem 0.75rem 0; }
+    .hero-sermon-img-wrap { position: relative; }
+    .hero-sermon-img { width: 100%; height: 150px; object-fit: cover; }
+    .hero-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .hero-play-circle { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; }
+    .hero-play-circle svg { width: 14px; height: 14px; fill: var(--brand-dark); margin-left: 2px; }
+
+    /* ─── WELCOME SECTION ─── */
+    .welcome-section { padding: 6rem 0; }
+    .welcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .section-eyebrow { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-600); margin-bottom: 1rem; }
+    .h1-large { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    .h1-large.white { color: var(--white); }
+
+    /* ─── MARQUEE ─── */
+    .marquee-section { background: var(--gray-50); padding: 0; overflow: hidden; position: relative; }
+    .marquee-wrapper { display: flex; overflow: hidden; padding: 2rem 0; }
+    .marquee-track {
+      display: flex; gap: 1rem;
+      animation: marqueeScroll 40s linear infinite;
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item { flex-shrink: 0; width: 280px; height: 200px; border-radius: 8px; overflow: hidden; }
+    .marquee-img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── WHATS HAPPENING ─── */
+    .happening-grid { display: grid; grid-template-columns: 300px 1fr; gap: 5rem; align-items: start; }
+    .sticky-col { position: sticky; top: 6rem; }
+    .event-item { padding: 1.5rem 0; border-bottom: 1px solid var(--gray-100); }
+    .event-item:first-child { border-top: 1px solid var(--gray-100); }
+    .event-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-bottom: 0.25rem; }
+    .event-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .event-date { font-size: 0.85rem; color: var(--gray-600); }
+    .event-link { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-blue); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
+    .event-link svg { width: 10px; }
+
+    /* ─── SERMON SERIES ─── */
+    .sermon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .sermon-img-wrap { border-radius: 8px; overflow: hidden; aspect-ratio: 16/9; }
+    .sermon-img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── WELCOME DARK ─── */
+    .welcome-dark-section { padding: 8rem 0; }
+    .welcome-dark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .welcome-dark-img-wrap { position: relative; border-radius: 8px; overflow: hidden; }
+    .welcome-dark-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+
+    /* ─── MEDIA TABS ─── */
+    .tab-nav { display: flex; border-bottom: 2px solid var(--gray-100); margin-bottom: 2.5rem; gap: 0; }
+    .tab-btn {
+      padding: 0.75rem 1.5rem; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      border: none; background: none; color: var(--gray-400);
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn.active { color: var(--brand-dark); border-bottom-color: var(--brand-dark); }
+    .tab-btn:hover { color: var(--brand-dark); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2.5rem; }
+    .media-card { cursor: pointer; }
+    .media-img-wrap { border-radius: 6px; overflow: hidden; aspect-ratio: 16/10; margin-bottom: 1rem; }
+    .media-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .media-card:hover .media-img { transform: scale(1.04); }
+    .media-meta { display: flex; gap: 0.5rem; margin-bottom: 0.4rem; align-items: center; }
+    .media-date { font-size: 0.72rem; font-weight: 600; color: var(--gray-400); }
+    .media-sep { font-size: 0.72rem; color: var(--gray-400); }
+    .media-category { font-size: 0.72rem; font-weight: 600; color: var(--gray-400); }
+    .media-title { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+    .media-view { display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 600; color: var(--brand-dark); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .media-view svg { width: 10px; }
+    .media-card:hover .media-view { color: var(--brand-blue); }
+
+    /* ─── LOCATIONS ─── */
+    .locations-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .location-card {
+      border-radius: 8px; overflow: hidden; position: relative;
+      aspect-ratio: 4/3; cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .location-card:hover { transform: translateY(-4px); }
+    .location-img { width: 100%; height: 100%; object-fit: cover; }
+    .location-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,20,40,0.85) 0%, rgba(10,20,40,0.2) 60%);
+    }
+    .location-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; color: var(--white); }
+    .location-name { font-size: 1.1rem; font-weight: 700; }
+    .location-time { font-size: 0.8rem; opacity: 0.75; margin-top: 0.2rem; }
+    .location-link { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; margin-top: 0.5rem; display: flex; align-items: center; gap: 0.3rem; }
+    .location-link svg { width: 10px; }
+
+    /* ─── INITIATIVES ─── */
+    .initiatives-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3rem; }
+    .initiative-card {
+      background: var(--white); border: 1px solid var(--gray-100);
+      border-radius: 8px; padding: 1.5rem; text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .initiative-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-3px); }
+    .initiative-icon { width: 48px; height: 48px; margin: 0 auto 0.75rem; }
+    .initiative-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .initiative-name { font-size: 0.85rem; font-weight: 600; }
+
+    /* ─── FOOTER ─── */
+    .footer { background: var(--brand-navy); color: var(--white); padding: 5rem 0 2rem; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; }
+    .footer-logo-mark { width: 60px; height: 60px; }
+    .footer-tagline { font-size: 0.9rem; opacity: 0.6; margin-top: 0.5rem; max-width: 200px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-col-header { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.45); margin-bottom: 1rem; }
+    .footer-link { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.5rem; transition: color 0.2s; }
+    .footer-link:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .social-links { display: flex; gap: 1rem; }
+    .social-link { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .social-link:hover { background: rgba(255,255,255,0.25); }
+    .social-link svg { width: 16px; height: 16px; fill: var(--white); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 991px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-sermon-card { display: none; }
+      .hero-eyebrow, .hero-cycle-item { font-size: 3.5rem; }
+      .hero-title-cycle { height: 3.5rem; }
+      .hero-cycle-track { animation: cycleText991 6s steps(1) infinite; }
+      @keyframes cycleText991 { 0% { transform: translateY(0); } 33% { transform: translateY(-3.5rem); } 66% { transform: translateY(-7rem); } }
+      .welcome-grid, .sermon-grid, .welcome-dark-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .happening-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .sticky-col { position: static; }
+      .media-grid { grid-template-columns: repeat(2, 1fr); }
+      .locations-grid { grid-template-columns: repeat(2, 1fr); }
+      .initiatives-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-eyebrow, .hero-cycle-item { font-size: 2.5rem; }
+      .hero-title-cycle { height: 2.5rem; }
+      .section { padding: 4rem 0; }
+      .media-grid { grid-template-columns: 1fr; }
+      .locations-grid { grid-template-columns: 1fr; }
+      .initiatives-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { flex-direction: column; gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .tab-nav { overflow-x: auto; }
+    }
+
+    /* ─── PAGE LOAD FADE ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(2rem);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" id="navbar">
+  <a href="/" class="nav-logo-link">
+    <svg class="nav-logo-mark" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 1L38 11.5V34.5L20 45L2 34.5V11.5L20 1Z" fill="currentColor" opacity="0.9"/>
+    </svg>
+    <div class="nav-wordmark">Cotton Tree<br>Church</div>
+  </a>
+
+  <div class="nav-links">
+    <a href="/about" class="nav-item">About</a>
+
+    <div class="dropdown">
+      <div class="nav-item dropdown-toggle">
+        Media
+        <svg class="dropdown-chevron" viewBox="0 0 14 8" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 7.66L.87 1.93 1.93.87 7 5.94l5.07-5.07 1.06 1.06L7 7.66Z" fill="currentColor"/></svg>
+      </div>
+      <div class="dropdown-menu" style="grid-template-columns: repeat(3,1fr)">
+        <a href="/sermons" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Sermons</div></a>
+        <a href="/videos" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Videos</div></a>
+        <a href="/music" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Music</div></a>
+        <a href="/podcasts" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Podcasts</div></a>
+        <a href="/articles" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Articles</div></a>
+        <a href="/resources" class="dropdown-item"><div class="dropdown-item-label">Media</div><div class="dropdown-item-name">Resources</div></a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <div class="nav-item dropdown-toggle">
+        Ministries
+        <svg class="dropdown-chevron" viewBox="0 0 14 8" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 7.66L.87 1.93 1.93.87 7 5.94l5.07-5.07 1.06 1.06L7 7.66Z" fill="currentColor"/></svg>
+      </div>
+      <div class="dropdown-menu">
+        <a href="/ministries/kids" class="dropdown-item"><div class="dropdown-item-label">Ministry</div><div class="dropdown-item-name">Kids</div></a>
+        <a href="/ministries/students" class="dropdown-item"><div class="dropdown-item-label">Ministry</div><div class="dropdown-item-name">Students</div></a>
+        <a href="/ministries/college" class="dropdown-item"><div class="dropdown-item-label">Ministry</div><div class="dropdown-item-name">College</div></a>
+        <a href="/ministries/womens" class="dropdown-item"><div class="dropdown-item-label">Ministry</div><div class="dropdown-item-name">Women's</div></a>
+        <a href="/ministries/mens" class="dropdown-item"><div class="dropdown-item-label">Ministry</div><div class="dropdown-item-name">Men's</div></a>
+        <a href="/ministries/marriage" class="dropdown-item"><div class="dropdown-item-label">Ministry</div><div class="dropdown-item-name">Marriage</div></a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <div class="nav-item dropdown-toggle">
+        Get Involved
+        <svg class="dropdown-chevron" viewBox="0 0 14 8" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 7.66L.87 1.93 1.93.87 7 5.94l5.07-5.07 1.06 1.06L7 7.66Z" fill="currentColor"/></svg>
+      </div>
+      <div class="dropdown-menu">
+        <a href="/get-involved#classes" class="dropdown-item"><div class="dropdown-item-label">Take</div><div class="dropdown-item-name">Classes</div></a>
+        <a href="/get-involved#events" class="dropdown-item"><div class="dropdown-item-label">Attend</div><div class="dropdown-item-name">Events</div></a>
+        <a href="/get-involved#groups" class="dropdown-item"><div class="dropdown-item-label">Join</div><div class="dropdown-item-name">Groups</div></a>
+        <a href="/get-involved#mission-trips" class="dropdown-item"><div class="dropdown-item-label">Go</div><div class="dropdown-item-name">Mission Trips</div></a>
+        <a href="/get-involved#volunteer" class="dropdown-item"><div class="dropdown-item-label">Serve</div><div class="dropdown-item-name">Volunteer</div></a>
+        <a href="/get-involved#residencies" class="dropdown-item"><div class="dropdown-item-label">Lead</div><div class="dropdown-item-name">Residencies</div></a>
+      </div>
+    </div>
+
+    <a href="/give" class="nav-item">Give</a>
+    <a href="/visit" class="button small nav-visit">Visit</a>
+  </div>
+
+  <div class="hamburger" id="hamBtn" onclick="toggleMobileNav()">
+    <div class="ham-line"></div>
+    <div class="ham-line"></div>
+    <div class="ham-line"></div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="/give" class="mobile-nav-link">Give</a>
+  <a href="/about" class="mobile-nav-link">About</a>
+  <div class="mobile-nav-link">Get Involved</div>
+  <a href="/get-involved#classes" class="mobile-nav-sub">Classes</a>
+  <a href="/get-involved#events" class="mobile-nav-sub">Events</a>
+  <a href="/get-involved#groups" class="mobile-nav-sub">Groups</a>
+  <a href="/get-involved#mission-trips" class="mobile-nav-sub">Mission Trips</a>
+  <div class="mobile-nav-link">Locations</div>
+  <a href="/locations/city-centre" class="mobile-nav-sub">City Centre</a>
+  <a href="/locations/north" class="mobile-nav-sub">North</a>
+  <a href="/locations/east" class="mobile-nav-sub">East</a>
+  <a href="/locations/south" class="mobile-nav-sub">South</a>
+  <div class="mobile-nav-link">Media</div>
+  <a href="/sermons" class="mobile-nav-sub">Sermons</a>
+  <a href="/videos" class="mobile-nav-sub">Videos</a>
+  <a href="/articles" class="mobile-nav-sub">Articles</a>
+  <div class="mobile-nav-link">Ministries</div>
+  <a href="/ministries/kids" class="mobile-nav-sub">Kids</a>
+  <a href="/ministries/students" class="mobile-nav-sub">Students</a>
+  <a href="/ministries/college" class="mobile-nav-sub">College</a>
+  <div style="margin-top:2rem">
+    <a href="/visit" class="button white">Visit</a>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-grid">
+      <div>
+        <div style="opacity:0;transform:translateY(3rem);transition:opacity 0.8s ease,transform 0.8s ease" id="heroText">
+          <h1 class="hero-eyebrow">We Are</h1>
+          <div class="hero-title-cycle">
+            <div class="hero-cycle-track">
+              <div class="hero-cycle-item">One Church</div>
+              <div class="hero-cycle-item">Many Locations</div>
+              <div class="hero-cycle-item">Cotton Tree</div>
+            </div>
+          </div>
+          <p class="hero-sub">You're invited to join us this Sunday at one of our locations across the city.</p>
+          <div class="button-group" style="margin-top:1.5rem">
+            <a href="/visit" class="button white">Visit</a>
+            <a href="/get-involved" class="button white ghost">Get Involved</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <a href="/sermons/living-water" class="hero-sermon-card">
+          <div class="hero-sermon-label">Watch the latest sermon</div>
+          <div class="hero-sermon-img-wrap">
+            <img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/690cbe1b57fe4d19215b5d59_media-sermon-series-kings-of-judah-wide.webp" alt="Current sermon series" class="hero-sermon-img" />
+            <div class="hero-play">
+              <div class="hero-play-circle">
+                <svg viewBox="0 0 16 16"><path d="M3 2l12 6-12 6z"/></svg>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── WELCOME SECTION ─── -->
+<div class="welcome-section section fade-up">
+  <div class="wrapper">
+    <div class="welcome-grid">
+      <div>
+        <p class="section-eyebrow">Welcome to Cotton Tree Church</p>
+        <h2 class="h1-large">We're one church with multiple congregations. Gathering across the city to love God, the church, the city, and the nations.</h2>
+        <div class="button-group" style="margin-top:1.5rem">
+          <a href="/visit" class="button">Visit</a>
+          <a href="/about" class="button ghost">About Us</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://placehold.co/600x400/e8e4dc/a8a49c?text=Community+Gathering" alt="Cotton Tree Church community" style="border-radius:8px; width:100%;" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MARQUEE ─── -->
+<section class="marquee-section">
+  <div style="background: var(--gray-50); height: 2rem;"></div>
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56ca9180293a460cd248_home-carousel-slide-6.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56c23a6de895bcd70436_home-carousel-slide-5.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56ba6e6c4fcedde8b5c3_home-carousel-slide-4.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56b14b2f26d56ea2c62d_home-carousel-slide-3.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56aa91137825dc40f1a9_home-carousel-slide-2.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56a15d7ac8626153654e_home-carousel-slide-1.webp" alt="" class="marquee-img" /></div>
+      <!-- Duplicated for seamless loop -->
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56ca9180293a460cd248_home-carousel-slide-6.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56c23a6de895bcd70436_home-carousel-slide-5.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56ba6e6c4fcedde8b5c3_home-carousel-slide-4.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56b14b2f26d56ea2c62d_home-carousel-slide-3.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56aa91137825dc40f1a9_home-carousel-slide-2.webp" alt="" class="marquee-img" /></div>
+      <div class="marquee-item"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/68fa56a15d7ac8626153654e_home-carousel-slide-1.webp" alt="" class="marquee-img" /></div>
+    </div>
+  </div>
+  <div style="background: var(--gray-50); height: 2rem;"></div>
+</section>
+
+<!-- ─── WHAT'S HAPPENING ─── -->
+<div id="whats-happening" class="section fill-light fade-up">
+  <div class="wrapper">
+    <div class="happening-grid">
+      <div class="sticky-col">
+        <h2 class="h1-large">What's Happening</h2>
+        <p style="margin-top:1rem; color:var(--gray-600)">Let's walk with Jesus together! Check out our upcoming classes, events, and more.</p>
+        <div style="margin-top:1.5rem">
+          <a href="/get-involved" class="button small">Get Involved</a>
+        </div>
+      </div>
+      <div>
+        <div class="event-item">
+          <div class="event-label">Class</div>
+          <div class="event-title">Christianity Explored</div>
+          <div class="event-date">Sundays, March 22 — April 20</div>
+          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="event-item">
+          <div class="event-label">Event</div>
+          <div class="event-title">Spring Family Picnic</div>
+          <div class="event-date">Saturday, March 29 · 11:00 AM</div>
+          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="event-item">
+          <div class="event-label">Mission Trip</div>
+          <div class="event-title">Serving the City — Downtown Outreach</div>
+          <div class="event-date">Saturday, April 5 · 9:00 AM</div>
+          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="event-item">
+          <div class="event-label">Women's Ministry</div>
+          <div class="event-title">Women's Spring Retreat</div>
+          <div class="event-date">April 11–13 · Camp Horizon</div>
+          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SERMON SERIES ─── -->
+<div class="section fade-up">
+  <div class="wrapper">
+    <div class="sermon-grid">
+      <div>
+        <div class="sermon-img-wrap">
+          <img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/690cbe1b57fe4d19215b5d59_media-sermon-series-kings-of-judah-wide.webp" alt="Current sermon series" class="sermon-img" />
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">Current Sermon Series</p>
+        <h2 class="h1-large" style="margin-top:0.5rem">Living Water</h2>
+        <p style="margin-top:1rem; color:var(--gray-600)">Jesus offers life that overflows. Come discover what it means to drink deeply from the source that never runs dry.</p>
+        <div style="margin-top:1.5rem">
+          <a href="/sermon-series/living-water" class="button small">Explore Series</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── YOU ARE WELCOME ─── -->
+<section class="section dark welcome-dark-section fade-up">
+  <div class="wrapper">
+    <div class="welcome-dark-grid">
+      <div>
+        <h2 class="h1-large white">You are welcome here.</h2>
+        <p style="margin-top:1rem; opacity:0.8; line-height:1.7">Are you new to faith? Have you been following Jesus for a while? Or are you somewhere in between? Come learn about Jesus alongside us!</p>
+        <div class="button-group" style="margin-top:2rem">
+          <a href="/visit" class="button white">Visit</a>
+          <a href="/get-involved" class="button white ghost">Get Involved</a>
+        </div>
+      </div>
+      <div>
+        <div class="welcome-dark-img-wrap">
+          <img src="https://placehold.co/443x550/1a3050/2a4a6a?text=Congregation" alt="Cotton Tree Church congregation" class="welcome-dark-img" />
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(29,92,142,0.3),transparent);border-radius:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MEDIA TABS ─── -->
+<div class="section fill-light fade-up">
+  <div class="wrapper">
+    <div style="max-width:600px; margin:0 auto; text-align:center; margin-bottom:0">
+      <p class="section-eyebrow">Latest from media</p>
+      <h2 class="h1-large">Content exploring Christian living, theology, and biblical encouragement for your walk with Jesus.</h2>
+    </div>
+    <div style="margin-top:4rem">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(this,'articles')">Articles</button>
+        <button class="tab-btn" onclick="switchTab(this,'music')">Music</button>
+        <button class="tab-btn" onclick="switchTab(this,'podcasts')">Podcasts</button>
+        <button class="tab-btn" onclick="switchTab(this,'resources')">Resources</button>
+        <button class="tab-btn" onclick="switchTab(this,'sermons')">Sermons</button>
+        <button class="tab-btn" onclick="switchTab(this,'videos')">Videos</button>
+      </div>
+
+      <div id="tab-articles" class="tab-pane active">
+        <div class="media-grid">
+          <a href="/articles/the-bible-isnt-about-you" class="media-card">
+            <div class="media-img-wrap"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/69b453dda544f07d49ec87dd_media-articles-the-bible-isnt-about-you.webp" alt="Article" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">3.13.26</span><span class="media-sep">|</span><span class="media-category">Christian Living</span></div>
+            <div class="media-title">The Bible Isn't About You</div>
+            <div class="media-view">View <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+          <a href="/articles/its-ok-to-admit-you-dont-know-what-to-do" class="media-card">
+            <div class="media-img-wrap"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/69a891ab4c8d36147ea74e2d_media-articles-its-ok-to-admit-you-dont-know-what-to-do.webp" alt="Article" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">3.5.26</span><span class="media-sep">|</span><span class="media-category">Christian Living</span></div>
+            <div class="media-title">It's OK to Admit You Don't Know What to Do</div>
+            <div class="media-view">View <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+          <a href="/articles/the-major-sign-of-self-reliance" class="media-card">
+            <div class="media-img-wrap"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/699f5d79873a6e935ae74275_media-articles-the-major-sign-of-self-reliance.webp" alt="Article" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">2.26.26</span><span class="media-sep">|</span><span class="media-category">Christian Living</span></div>
+            <div class="media-title">The Major Sign of Self-Reliance</div>
+            <div class="media-view">View <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+        </div>
+        <div class="button-group" style="margin-top:2.5rem">
+          <a href="/articles" class="button">View All Articles</a>
+        </div>
+      </div>
+
+      <div id="tab-music" class="tab-pane">
+        <div class="media-grid">
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x250/e8e4dc/a8a49c?text=Album+Art" alt="Music" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">2026</span><span class="media-sep">|</span><span class="media-category">Worship</span></div>
+            <div class="media-title">Still Waters — Live Worship Album</div>
+            <div class="media-view">Listen <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x250/dce4e8/9ca4a8?text=Single" alt="Music" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">2025</span><span class="media-sep">|</span><span class="media-category">Single</span></div>
+            <div class="media-title">He Is Here — Single Release</div>
+            <div class="media-view">Listen <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+        </div>
+        <div class="button-group" style="margin-top:2.5rem">
+          <a href="/music" class="button">View All Music</a>
+        </div>
+      </div>
+
+      <div id="tab-podcasts" class="tab-pane">
+        <div class="media-grid">
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x250/ece8dc/aca89c?text=Podcast" alt="Podcast" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">3.10.26</span><span class="media-sep">|</span><span class="media-category">Theology</span></div>
+            <div class="media-title">Faith in the Everyday — Episode 42</div>
+            <div class="media-view">Listen <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x250/dce4dc/9ca89c?text=Podcast" alt="Podcast" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">3.3.26</span><span class="media-sep">|</span><span class="media-category">Parenting</span></div>
+            <div class="media-title">Raising Kids in Faith — Episode 21</div>
+            <div class="media-view">Listen <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+        </div>
+        <div class="button-group" style="margin-top:2.5rem">
+          <a href="/podcasts" class="button">View All Podcasts</a>
+        </div>
+      </div>
+
+      <div id="tab-resources" class="tab-pane">
+        <div class="media-grid">
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x250/e8dce4/a89ca4?text=Resource" alt="Resource" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">2026</span><span class="media-sep">|</span><span class="media-category">Bible Study</span></div>
+            <div class="media-title">Gospel of John — Study Guide</div>
+            <div class="media-view">Download <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+        </div>
+        <div class="button-group" style="margin-top:2.5rem">
+          <a href="/resources" class="button">View All Resources</a>
+        </div>
+      </div>
+
+      <div id="tab-sermons" class="tab-pane">
+        <div class="media-grid">
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://cdn.prod.website-files.com/60f9d3ce1fbe59a8e7d9ed87/690cbe1b57fe4d19215b5d59_media-sermon-series-kings-of-judah-wide.webp" alt="Sermon" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">3.9.26</span><span class="media-sep">|</span><span class="media-category">Living Water</span></div>
+            <div class="media-title">The Well That Never Runs Dry</div>
+            <div class="media-view">Watch <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x225/0f1f35/1d5c8e?text=Sermon" alt="Sermon" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">3.2.26</span><span class="media-sep">|</span><span class="media-category">Living Water</span></div>
+            <div class="media-title">Thirst No More</div>
+            <div class="media-view">Watch <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x225/1a1a1a/333333?text=Sermon" alt="Sermon" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">2.23.26</span><span class="media-sep">|</span><span class="media-category">Living Water</span></div>
+            <div class="media-title">Springs of Living Water</div>
+            <div class="media-view">Watch <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+        </div>
+        <div class="button-group" style="margin-top:2.5rem">
+          <a href="/sermons" class="button">View All Sermons</a>
+        </div>
+      </div>
+
+      <div id="tab-videos" class="tab-pane">
+        <div class="media-grid">
+          <a href="#" class="media-card">
+            <div class="media-img-wrap"><img src="https://placehold.co/400x225/0f2035/1a4060?text=Video" alt="Video" class="media-img" /></div>
+            <div class="media-meta"><span class="media-date">3.1.26</span><span class="media-sep">|</span><span class="media-category">Community</span></div>
+            <div class="media-title">Who We Are — Cotton Tree Church Story</div>
+            <div class="media-view">Watch <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+          </a>
+        </div>
+        <div class="button-group" style="margin-top:2.5rem">
+          <a href="/videos" class="button">View All Videos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── LOCATIONS ─── -->
+<div class="section fade-up">
+  <div class="wrapper">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem">
+      <div>
+        <p class="section-eyebrow">Find a Location Near You</p>
+        <h2 class="h1-large">One Church, Multiple Congregations</h2>
+      </div>
+      <a href="/locations" class="button ghost">All Locations</a>
+    </div>
+    <div class="locations-grid">
+      <a href="/locations/city-centre" class="location-card">
+        <img src="https://placehold.co/500x375/0f1f35/1d5c8e?text=City+Centre" alt="City Centre" class="location-img" />
+        <div class="location-overlay"></div>
+        <div class="location-info">
+          <div class="location-name">City Centre</div>
+          <div class="location-time">Sundays 9:00 AM & 11:00 AM</div>
+          <div class="location-link">Learn More <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+        </div>
+      </a>
+      <a href="/locations/north" class="location-card">
+        <img src="https://placehold.co/500x375/1a3050/2a5070?text=North" alt="North" class="location-img" />
+        <div class="location-overlay"></div>
+        <div class="location-info">
+          <div class="location-name">North</div>
+          <div class="location-time">Sundays 10:00 AM</div>
+          <div class="location-link">Learn More <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+        </div>
+      </a>
+      <a href="/locations/east" class="location-card">
+        <img src="https://placehold.co/500x375/1f2035/2f3055?text=East" alt="East" class="location-img" />
+        <div class="location-overlay"></div>
+        <div class="location-info">
+          <div class="location-name">East</div>
+          <div class="location-time">Sundays 10:30 AM</div>
+          <div class="location-link">Learn More <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+        </div>
+      </a>
+      <a href="/locations/south" class="location-card">
+        <img src="https://placehold.co/500x375/203525/305545?text=South" alt="South" class="location-img" />
+        <div class="location-overlay"></div>
+        <div class="location-info">
+          <div class="location-name">South</div>
+          <div class="location-time">Sundays 9:00 AM & 11:00 AM</div>
+          <div class="location-link">Learn More <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+        </div>
+      </a>
+      <a href="/locations/west" class="location-card">
+        <img src="https://placehold.co/500x375/352020/553030?text=West" alt="West" class="location-img" />
+        <div class="location-overlay"></div>
+        <div class="location-info">
+          <div class="location-name">West</div>
+          <div class="location-time">Sundays 10:00 AM</div>
+          <div class="location-link">Learn More <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+        </div>
+      </a>
+      <a href="/locations/online" class="location-card">
+        <img src="https://placehold.co/500x375/201535/302555?text=Online" alt="Online" class="location-img" />
+        <div class="location-overlay"></div>
+        <div class="location-info">
+          <div class="location-name">Online</div>
+          <div class="location-time">Sundays Live at 9:00 AM</div>
+          <div class="location-link">Learn More <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── INITIATIVES ─── -->
+<div class="section fill-light fade-up">
+  <div class="wrapper">
+    <div style="text-align:center; margin-bottom:0">
+      <p class="section-eyebrow">Our Initiatives</p>
+      <h2 class="h1-large">Ways We Serve</h2>
+    </div>
+    <div class="initiatives-grid">
+      <a href="/initiative/counseling" class="initiative-card">
+        <div class="initiative-name">Counseling</div>
+      </a>
+      <a href="/initiative/creative" class="initiative-card">
+        <div class="initiative-name">Creative Arts</div>
+      </a>
+      <a href="/initiative/institute" class="initiative-card">
+        <div class="initiative-name">Institute</div>
+      </a>
+      <a href="/initiative/for-the-city" class="initiative-card">
+        <div class="initiative-name">For the City</div>
+      </a>
+      <a href="/initiative/for-the-nations" class="initiative-card">
+        <div class="initiative-name">For the Nations</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="wrapper">
+    <div class="footer-top">
+      <div>
+        <svg class="footer-logo-mark" viewBox="0 0 60 69" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 1.5L58 17.25V50.75L30 67.5L2 50.75V17.25L30 1.5Z" fill="rgba(255,255,255,0.9)"/>
+        </svg>
+        <div class="footer-tagline">Cotton Tree Church — Growing Together in Faith</div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com" target="_blank" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="var(--brand-navy)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--brand-navy)" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--brand-navy)"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <div class="footer-col-header">Church</div>
+        <a href="/about" class="footer-link">About Us</a>
+        <a href="/team" class="footer-link">Our Team</a>
+        <a href="/jobs" class="footer-link">Jobs</a>
+        <a href="/give" class="footer-link">Give</a>
+        <a href="/facilities" class="footer-link">Facilities</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Locations</div>
+        <a href="/locations/city-centre" class="footer-link">City Centre</a>
+        <a href="/locations/north" class="footer-link">North</a>
+        <a href="/locations/east" class="footer-link">East</a>
+        <a href="/locations/south" class="footer-link">South</a>
+        <a href="/locations/west" class="footer-link">West</a>
+        <a href="/locations/online" class="footer-link">Online</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Get Involved</div>
+        <a href="/get-involved#classes" class="footer-link">Classes</a>
+        <a href="/get-involved#events" class="footer-link">Events</a>
+        <a href="/get-involved#groups" class="footer-link">Groups</a>
+        <a href="/get-involved#mission-trips" class="footer-link">Mission Trips</a>
+        <a href="/get-involved#volunteer" class="footer-link">Volunteer</a>
+        <a href="/get-involved#residencies" class="footer-link">Residencies</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Media</div>
+        <a href="/sermons" class="footer-link">Sermons</a>
+        <a href="/videos" class="footer-link">Videos</a>
+        <a href="/music" class="footer-link">Music</a>
+        <a href="/podcasts" class="footer-link">Podcasts</a>
+        <a href="/articles" class="footer-link">Articles</a>
+        <a href="/resources" class="footer-link">Resources</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Ministries</div>
+        <a href="/ministries/kids" class="footer-link">Kids</a>
+        <a href="/ministries/students" class="footer-link">Students</a>
+        <a href="/ministries/college" class="footer-link">College</a>
+        <a href="/ministries/womens" class="footer-link">Women's</a>
+        <a href="/ministries/mens" class="footer-link">Men's</a>
+        <a href="/ministries/marriage" class="footer-link">Marriage</a>
+        <a href="/ministries/recovery" class="footer-link">Recovery</a>
+      </div>
+      <div>
+        <div class="footer-col-header">Initiatives</div>
+        <a href="/initiative/counseling" class="footer-link">CTC Counseling</a>
+        <a href="/initiative/creative" class="footer-link">CTC Creative</a>
+        <a href="/initiative/institute" class="footer-link">CTC Institute</a>
+        <a href="/initiative/for-the-city" class="footer-link">For the City</a>
+        <a href="/initiative/for-the-nations" class="footer-link">For the Nations</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; <span id="year"></span> Cotton Tree Church. All rights reserved.</div>
+      <div style="display:flex; gap:1.5rem">
+        <a href="/privacy" class="footer-link" style="margin:0; font-size:0.78rem">Privacy Policy</a>
+        <a href="/terms" class="footer-link" style="margin:0; font-size:0.78rem">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile nav
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // Tabs
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  // Hero fade in
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const h = document.getElementById('heroText');
+      if (h) { h.style.opacity = '1'; h.style.transform = 'translateY(0)'; }
+    }, 200);
+  });
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
