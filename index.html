@@ -223,15 +223,18 @@
     .marquee-img { width: 100%; height: 100%; object-fit: cover; }
 
     /* ─── WHATS HAPPENING ─── */
-    .happening-grid { display: grid; grid-template-columns: 300px 1fr; gap: 5rem; align-items: start; }
+    #whats-happening { padding: 4rem 0; }
+    .happening-grid { display: grid; grid-template-columns: 320px 1fr; gap: 5rem; align-items: start; }
     .sticky-col { position: sticky; top: 6rem; }
-    .event-item { padding: 1.5rem 0; border-bottom: 1px solid var(--gray-100); }
-    .event-item:first-child { border-top: 1px solid var(--gray-100); }
-    .event-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-bottom: 0.25rem; }
-    .event-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .event-date { font-size: 0.85rem; color: var(--gray-600); }
-    .event-link { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-blue); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
-    .event-link svg { width: 10px; }
+    .event-row { display: grid; grid-template-columns: 56px 1fr auto; gap: 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid #d8d8d8; cursor: pointer; transition: opacity 0.2s ease; text-decoration: none; color: inherit; }
+    .event-row:first-child { border-top: 1px solid #d8d8d8; }
+    .event-row:hover { opacity: 0.6; }
+    .event-date-block { text-align: center; line-height: 1.1; }
+    .event-date-month { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-500); }
+    .event-date-day { font-size: 1.5rem; font-weight: 700; color: var(--gray-900); margin-top: 0.1rem; }
+    .event-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-400); margin-bottom: 0.35rem; }
+    .event-title { font-size: 1.15rem; font-weight: 700; color: var(--gray-900); }
+    .event-arrow { font-size: 1.4rem; color: var(--gray-900); line-height: 1; }
 
     /* ─── SERMON SERIES ─── */
     .sermon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
@@ -332,6 +335,7 @@
       .welcome-grid, .sermon-grid, .welcome-dark-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .happening-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .sticky-col { position: static; }
+      .event-row { grid-template-columns: 48px 1fr auto; gap: 1.25rem; }
       .media-grid { grid-template-columns: repeat(2, 1fr); }
       .locations-grid { grid-template-columns: repeat(2, 1fr); }
       .initiatives-grid { grid-template-columns: repeat(3, 1fr); }
@@ -545,36 +549,24 @@
     <div class="happening-grid">
       <div class="sticky-col">
         <h2 class="h1-large">What's Happening</h2>
-        <p style="margin-top:1rem; color:var(--gray-600)">God has called The Cotton Tree Church to love and reach those who need the love of Jesus. Check out our upcoming classes, events, and more.</p>
+        <p style="margin-top:1rem; color:var(--gray-600)">Check out our upcoming events.</p>
         <div style="margin-top:1.5rem">
           <a href="/get-involved" class="button small">Get Involved</a>
         </div>
       </div>
       <div>
-        <div class="event-item">
-          <div class="event-label">Class</div>
-          <div class="event-title">Christianity Explored</div>
-          <div class="event-date">Sundays, March 22 — April 20</div>
-          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
-        </div>
-        <div class="event-item">
-          <div class="event-label">Event</div>
-          <div class="event-title">Spring Family Picnic</div>
-          <div class="event-date">Saturday, March 29 · 11:00 AM</div>
-          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
-        </div>
-        <div class="event-item">
-          <div class="event-label">Mission Trip</div>
-          <div class="event-title">Serving the City — Downtown Outreach</div>
-          <div class="event-date">Saturday, April 5 · 9:00 AM</div>
-          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
-        </div>
-        <div class="event-item">
-          <div class="event-label">Women's Ministry</div>
-          <div class="event-title">Women's Spring Retreat</div>
-          <div class="event-date">April 11–13 · Camp Horizon</div>
-          <a href="#" class="event-link">Explore <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg></a>
-        </div>
+        <a href="mailto:info@cottontreechurch.org" class="event-row">
+          <div class="event-date-block">
+            <div class="event-date-month">Mar</div>
+            <div class="event-date-day">28</div>
+          </div>
+          <div>
+            <div class="event-label">Women's Ministry</div>
+            <div class="event-title">Ladies Coffee Break</div>
+            <div style="font-size:0.8rem; color:var(--gray-500); margin-top:0.25rem;">12:00 PM · Anaheim, CA</div>
+          </div>
+          <div class="event-arrow">→</div>
+        </a>
       </div>
     </div>
   </div>
