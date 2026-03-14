@@ -148,13 +148,13 @@
     }
     .hero-list-grid {
       display: grid;
-      grid-template-columns: 1fr 400px;
-      gap: 4rem;
+      grid-template-columns: 1fr 520px;
+      gap: 2rem;
       align-items: flex-end;
       max-width: 1200px; margin: 0 auto; padding: 0 2rem;
     }
     .hero-list-heading {
-      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-size: clamp(2.25rem, 4.5vw, 4rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.0;
@@ -337,12 +337,12 @@
     }
     .team-card-role {
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 300;
       color: var(--gray-500);
       margin-bottom: 0.65rem;
     }
     .team-card-email {
-      display: inline-flex; align-items: center; gap: 0.35rem;
+      display: none;
       font-size: 0.78rem; font-weight: 600;
       color: var(--brand-dark);
       letter-spacing: 0.02em;
@@ -444,7 +444,7 @@
       .footer-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 600px) {
-      .hero-list-heading { font-size: 2.75rem; }
+      .hero-list-heading { font-size: 2.1rem; }
       .team-grid { grid-template-columns: repeat(2, 1fr); }
       .filter-bar { flex-direction: column; align-items: stretch; }
       .search-input-wrap { min-width: auto; }
@@ -511,8 +511,8 @@
   <div class="hero-list-inner">
     <div class="hero-list-grid">
       <div>
-        <p class="section-eyebrow">솜나무 교회</p>
-        <h1 class="hero-list-heading">Meet Our<br>Ministry<br>Team</h1>
+        <p class="section-eyebrow">우리 사역팀을 소개합니다</p>
+        <h1 class="hero-list-heading">Meet Our<br>Ministry Team</h1>
       </div>
       <div class="hero-list-img-wrap">
         <img
@@ -598,10 +598,6 @@
         </div>
         <div class="team-card-name">Sang Hyun Um</div>
         <div class="team-card-role">Lead Pastor</div>
-        <a href="mailto:pastor@cottontreedchurch.org" class="team-card-email">
-          Email
-          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
-        </a>
       </div>
 
       <!-- Sam Choe -->
@@ -615,10 +611,6 @@
         </div>
         <div class="team-card-name">Sam Choe</div>
         <div class="team-card-role">Teaching Pastor</div>
-        <a href="mailto:sam@cottontreedchurch.org" class="team-card-email">
-          Email
-          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
-        </a>
       </div>
 
       <!-- Lauren Kim -->
@@ -632,10 +624,6 @@
         </div>
         <div class="team-card-name">Lauren Kim</div>
         <div class="team-card-role">Director of Education</div>
-        <a href="mailto:education@cottontreedchurch.org" class="team-card-email">
-          Email
-          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
-        </a>
       </div>
 
       <!-- Julia Choe -->
@@ -649,10 +637,6 @@
         </div>
         <div class="team-card-name">Julia Choe</div>
         <div class="team-card-role">Worship Director</div>
-        <a href="mailto:worship@cottontreedchurch.org" class="team-card-email">
-          Email
-          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
-        </a>
       </div>
 
       <!-- Khanh Duong -->
@@ -666,10 +650,6 @@
         </div>
         <div class="team-card-name">Khanh Duong</div>
         <div class="team-card-role">Worship Leader</div>
-        <a href="mailto:worship@cottontreedchurch.org" class="team-card-email">
-          Email
-          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
-        </a>
       </div>
 
       <!-- Samuel Lee -->
@@ -683,10 +663,6 @@
         </div>
         <div class="team-card-name">Samuel Lee</div>
         <div class="team-card-role">Worship Leader</div>
-        <a href="mailto:worship@cottontreedchurch.org" class="team-card-email">
-          Email
-          <svg viewBox="0 0 11 8" fill="none"><path d="M8.28 4.67L5.89 7.06 6.83 8 10.83 4 6.83 0 5.89.94 8.28 3.33H.17v1.34H8.28Z" fill="currentColor"/></svg>
-        </a>
       </div>
 
     </div><!-- /.team-grid -->
