@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Nextgen | Cotton Tree Church</title>
+  <meta name="description" content="Somnamu Nextgen — EM & Youth ministry helping students discover who they are in Jesus Christ. Sunday Service 11:00am in Fullerton, CA." />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --black: #000000;
+      --brand-dark: #1a1a1a;
+      --brand-navy: #0f1f35;
+      --brand-blue: #1d5c8e;
+      --brand-accent: #1a6fa8;
+      --gray-50: #f7f7f5;
+      --gray-100: #eeeeec;
+      --gray-400: #999999;
+      --gray-600: #555555;
+      --text-dark: #1a1a1a;
+      --text-light: rgba(255,255,255,0.85);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .wrapper { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section { padding: 7.5rem 0; }
+    .section.fill-light { background: var(--gray-50); }
+    .section.dark { background: var(--brand-navy); color: var(--white); }
+    .button-group { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .button { background: var(--brand-dark); color: var(--white); }
+    .button:hover { background: var(--brand-blue); }
+    .button.white { background: var(--white); color: var(--brand-dark); }
+    .button.white:hover { background: var(--brand-blue); color: var(--white); }
+    .button.ghost { background: transparent; border-color: var(--brand-dark); color: var(--brand-dark); }
+    .button.ghost:hover { background: var(--brand-dark); color: var(--white); }
+    .button.white.ghost { background: transparent; border-color: rgba(255,255,255,0.7); color: var(--white); }
+    .button.white.ghost:hover { background: var(--white); color: var(--brand-dark); }
+    .button.small { padding: 0.6rem 1.25rem; font-size: 0.8rem; }
+
+    /* ─── NAV ─── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: transparent;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: background 0.3s ease;
+    }
+    .navbar.scrolled { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+    .navbar.scrolled .nav-logo-link { color: var(--brand-dark); }
+    .navbar.scrolled .nav-item { color: var(--brand-dark); }
+    .navbar.scrolled .button.nav-visit { background: var(--brand-dark); color: var(--white); }
+    .navbar.scrolled .ham-line { background: var(--brand-dark); }
+
+    .nav-logo-link { display: flex; align-items: center; gap: 0.75rem; color: var(--white); }
+    .nav-logo-mark { width: 40px; height: 40px; flex-shrink: 0; }
+    .nav-wordmark { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-item { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); opacity: 0.9; transition: opacity 0.2s; cursor: pointer; }
+    .nav-item:hover { opacity: 1; }
+    .nav-item.active { opacity: 1; border-bottom: 2px solid var(--white); padding-bottom: 2px; }
+    .navbar.scrolled .nav-item.active { border-bottom-color: var(--brand-blue); }
+
+    .nav-visit { margin-left: 0.5rem; background: var(--white); color: var(--brand-dark); }
+    .nav-visit:hover { background: var(--brand-blue); color: var(--white); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; }
+    .ham-line { width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+    .mobile-nav {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: var(--brand-navy); color: var(--white);
+      display: flex; flex-direction: column;
+      padding: 6rem 2rem 2rem;
+      transform: translateX(100%); transition: transform 0.35s ease;
+      overflow-y: auto;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav-link { font-size: 1.5rem; font-weight: 600; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: stretch;
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero-bg-fill {
+      position: absolute; inset: 0;
+      background: var(--brand-navy);
+    }
+    .hero-overlay-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,20,40,0.95) 45%, rgba(10,20,40,0.3) 100%);
+      z-index: 1;
+    }
+    .hero-split-img {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 55%;
+      overflow: hidden;
+    }
+    .hero-split-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center top;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; align-items: flex-end;
+      padding: 7rem 2rem 6rem;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    .hero-left { max-width: 520px; }
+    .hero-eyebrow {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; opacity: 0.7; margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.0;
+      margin-bottom: 0.5rem;
+    }
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 300; letter-spacing: 0.01em;
+      opacity: 0.8; margin-bottom: 1.5rem; line-height: 1.3;
+    }
+    .hero-body { font-size: 1rem; opacity: 0.75; max-width: 400px; line-height: 1.7; margin-bottom: 2rem; }
+
+    /* ─── INTRO SECTION ─── */
+    .intro-section {
+      background: var(--brand-navy);
+      color: var(--white);
+      padding: 6rem 0;
+    }
+    .intro-inner { max-width: 780px; }
+    .section-eyebrow {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.15em; opacity: 0.6; margin-bottom: 1.25rem;
+    }
+    .intro-quote {
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 300; line-height: 1.6; letter-spacing: -0.01em;
+      opacity: 0.9;
+    }
+    .intro-quote strong { font-weight: 600; opacity: 1; }
+    .intro-divider { width: 40px; height: 2px; background: rgba(255,255,255,0.3); margin: 2.5rem 0; }
+
+    /* ─── ABOUT SECTION ─── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .about-label {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.15em; color: var(--brand-blue); margin-bottom: 1.25rem;
+    }
+    .about-heading {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .about-body { font-size: 1rem; line-height: 1.8; color: var(--gray-600); }
+    .about-body p + p { margin-top: 1rem; }
+
+    /* ─── WHAT WE DO ─── */
+    .wwd-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .wwd-card { position: relative; border-radius: 6px; overflow: hidden; }
+    .wwd-img-wrap { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+    .wwd-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .wwd-card:hover .wwd-img { transform: scale(1.05); }
+    .wwd-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,20,40,0.8) 0%, rgba(10,20,40,0.1) 60%);
+    }
+    .wwd-label-over {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem; color: var(--white);
+    }
+    .wwd-tag {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; opacity: 0.7; margin-bottom: 0.4rem;
+    }
+    .wwd-name { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+    .wwd-body { font-size: 0.9rem; color: var(--gray-600); line-height: 1.7; margin-top: 0.85rem; }
+
+    /* ─── GET INVOLVED (TABS) ─── */
+    .tab-nav {
+      display: flex; border-bottom: 2px solid var(--gray-100);
+      margin-bottom: 3rem; gap: 0;
+    }
+    .tab-btn {
+      padding: 0.75rem 1.75rem; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      border: none; background: none; color: var(--gray-400);
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn.active { color: var(--brand-dark); border-bottom-color: var(--brand-dark); }
+    .tab-btn:hover { color: var(--brand-dark); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .gi-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .gi-card {
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--gray-100);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .gi-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.1); transform: translateY(-3px); }
+    .gi-img-wrap { aspect-ratio: 16/9; overflow: hidden; position: relative; }
+    .gi-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .gi-card:hover .gi-img { transform: scale(1.04); }
+    .gi-body { padding: 1.5rem; }
+    .gi-tag {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--brand-blue); margin-bottom: 0.5rem;
+    }
+    .gi-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3; }
+    .gi-desc { font-size: 0.9rem; color: var(--gray-600); line-height: 1.6; }
+    .gi-link {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.78rem; font-weight: 600; color: var(--brand-dark);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-top: 0.85rem;
+      transition: color 0.2s;
+    }
+    .gi-link:hover { color: var(--brand-blue); }
+
+    /* ─── OUR STORIES ─── */
+    .stories-section {
+      background: var(--brand-navy);
+      color: var(--white);
+      padding: 7.5rem 0;
+    }
+    .stories-header { margin-bottom: 3rem; }
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .story-card { border-radius: 6px; overflow: hidden; aspect-ratio: 3/4; position: relative; cursor: pointer; }
+    .story-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .story-card:hover .story-img { transform: scale(1.06); }
+    .story-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,20,40,0.5) 0%, transparent 60%);
+      transition: background 0.3s;
+    }
+    .story-card:hover .story-overlay { background: linear-gradient(to top, rgba(10,20,40,0.7) 0%, transparent 40%); }
+
+    /* ─── FAQ ─── */
+    .faq-list { margin-top: 3rem; border-top: 1px solid var(--gray-100); }
+    .faq-item { border-bottom: 1px solid var(--gray-100); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 0; cursor: pointer;
+      font-size: 1rem; font-weight: 600; line-height: 1.4;
+      transition: opacity 0.2s;
+    }
+    .faq-q:hover { opacity: 0.7; }
+    .faq-icon {
+      width: 24px; height: 24px; flex-shrink: 0;
+      border-radius: 50%; background: var(--brand-navy);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s ease, background 0.2s;
+    }
+    .faq-icon svg { width: 12px; height: 12px; fill: var(--white); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--brand-blue); }
+    .faq-a { display: none; padding-bottom: 1.5rem; color: var(--gray-600); line-height: 1.8; font-size: 0.95rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      background: var(--brand-navy);
+      color: var(--white);
+      padding: 8rem 0;
+      text-align: center;
+    }
+    .cta-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; margin-bottom: 1.25rem; }
+    .cta-heading {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .cta-body { font-size: 1rem; opacity: 0.7; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; }
+
+    /* ─── FOOTER ─── */
+    .footer { background: #0a1422; color: var(--white); padding: 4rem 0 2rem; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2.5rem; }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 0.75rem; }
+    .footer-logo-mark { width: 36px; height: 36px; }
+    .footer-wordmark { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.3; }
+    .footer-tagline { font-size: 0.82rem; opacity: 0.5; margin-top: 0.35rem; }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.5rem; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 0.78rem; opacity: 0.4; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-link { font-size: 0.78rem; opacity: 0.5; transition: opacity 0.2s; }
+    .footer-link:hover { opacity: 1; }
+
+    /* ─── HEADING STYLES ─── */
+    .h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 991px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-split-img { width: 100%; opacity: 0.35; }
+      .hero-overlay-gradient { background: rgba(10,20,40,0.7); }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .wwd-grid { grid-template-columns: repeat(2, 1fr); }
+      .gi-grid { grid-template-columns: 1fr; }
+      .stories-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .section { padding: 4rem 0; }
+      .hero-title { font-size: 2.8rem; }
+      .wwd-grid { grid-template-columns: 1fr; }
+      .stories-grid { grid-template-columns: repeat(2, 1fr); }
+      .tab-nav { overflow-x: auto; }
+      .footer-top { flex-direction: column; gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    /* ─── FADE IN ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(2rem);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" id="navbar">
+  <a href="/" class="nav-logo-link">
+    <svg class="nav-logo-mark" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 1L38 11.5V34.5L20 45L2 34.5V11.5L20 1Z" fill="currentColor" opacity="0.9"/>
+    </svg>
+    <div class="nav-wordmark">Cotton Tree<br>Church</div>
+  </a>
+
+  <div class="nav-links">
+    <a href="/welcome" class="nav-item">Welcome</a>
+    <a href="/ministry-team" class="nav-item">Ministry Team</a>
+    <a href="/worship-ministry" class="nav-item">Worship &amp; Ministry</a>
+    <a href="/nextgen.html" class="nav-item active">Nextgen</a>
+    <a href="/visit" class="button small nav-visit">Visit</a>
+  </div>
+
+  <div class="hamburger" id="hamBtn" onclick="toggleMobileNav()">
+    <div class="ham-line"></div>
+    <div class="ham-line"></div>
+    <div class="ham-line"></div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="/welcome" class="mobile-nav-link">Welcome</a>
+  <a href="/ministry-team" class="mobile-nav-link">Ministry Team</a>
+  <a href="/worship-ministry" class="mobile-nav-link">Worship &amp; Ministry</a>
+  <a href="/nextgen.html" class="mobile-nav-link">Nextgen</a>
+  <div style="margin-top:2rem">
+    <a href="/visit" class="button white">Visit</a>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<header class="hero" id="heroSection">
+  <div class="hero-bg-fill"></div>
+  <div class="hero-split-img">
+    <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20251019-214156933.jpg" alt="Nextgen students" />
+  </div>
+  <div class="hero-overlay-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-left" id="heroText" style="opacity:0;transform:translateY(3rem);transition:opacity 0.9s ease,transform 0.9s ease">
+      <p class="hero-eyebrow">Cotton Tree Church</p>
+      <h1 class="hero-title">Next<span style="font-weight:300">Gen</span></h1>
+      <p class="hero-subtitle">Living a life of worship</p>
+      <p class="hero-body">A community for students and young people to encounter Jesus, discover their identity, and become the world-changers they were created to be.</p>
+      <div class="button-group">
+        <a href="#get-involved" class="button white">Get Involved</a>
+        <a href="#faq" class="button white ghost">FAQs</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── INTRO SECTION ─── -->
+<section class="intro-section">
+  <div class="wrapper fade-up">
+    <div class="intro-inner">
+      <p class="section-eyebrow">Our Mission</p>
+      <p class="intro-quote">
+        We strive to see <strong>students of every age discover who they are in Jesus Christ</strong> and become the world-changers they were created to be.
+      </p>
+      <div class="intro-divider"></div>
+      <p style="font-size:0.9rem; opacity:0.65; line-height:1.8;">
+        We desire to reach, inspire, and train our students to be devoted to a real God who can relate to them — a God who transforms culture from the inside out.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT SECTION ─── -->
+<section class="section fill-light">
+  <div class="wrapper">
+    <div class="about-grid">
+      <div class="fade-up">
+        <p class="about-label">Who We Are</p>
+        <h2 class="about-heading">We Are<br>Culture Changers</h2>
+        <div class="about-body">
+          <p>Somnamu EM &amp; Youth ministry is a community rooted in the belief that the next generation holds the power to transform the world around them — not through their own strength, but through a deep and authentic relationship with Jesus Christ.</p>
+          <p>We gather every Sunday morning to worship, study the Word, and build the kind of friendships that last a lifetime.</p>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:0.15s">
+        <p class="about-label">What We Believe</p>
+        <h2 class="about-heading" style="font-size:clamp(1.3rem,2.5vw,1.8rem); font-weight:400; letter-spacing:-0.01em; line-height:1.5;">Every student has a calling. Our job is to help them find it.</h2>
+        <div class="about-body" style="margin-top:1.5rem">
+          <p>We believe that identity is not found in performance, popularity, or appearance — but in Christ alone. Our ministry walks alongside students through the joys and struggles of adolescence, pointing always to the One who never changes.</p>
+          <p style="margin-top:1rem">We are Somnamu — Cotton Tree — a community that grows deep roots so others can find shade and rest.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT WE DO ─── -->
+<section class="section" id="what-we-do">
+  <div class="wrapper">
+    <p class="section-eyebrow about-label fade-up">What We Do</p>
+    <h2 class="h2 fade-up" style="transition-delay:0.05s; max-width:480px">How we invest in the next generation</h2>
+    <div class="wwd-grid">
+      <div class="wwd-card fade-up" style="transition-delay:0.1s">
+        <div class="wwd-img-wrap">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/kakaotalk-20250612-164057069_orig.jpg" alt="Worship" class="wwd-img" />
+          <div class="wwd-img-overlay"></div>
+          <div class="wwd-label-over">
+            <p class="wwd-tag">Every Sunday</p>
+            <p class="wwd-name">Sunday Worship</p>
+          </div>
+        </div>
+        <p class="wwd-body">We gather every Sunday at 11:00am to worship God together through music, prayer, and the teaching of His Word.</p>
+      </div>
+      <div class="wwd-card fade-up" style="transition-delay:0.2s">
+        <div class="wwd-img-wrap">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/kakaotalk-20250612-165049691_orig.jpg" alt="Community" class="wwd-img" />
+          <div class="wwd-img-overlay"></div>
+          <div class="wwd-label-over">
+            <p class="wwd-tag">Community</p>
+            <p class="wwd-name">Life Together</p>
+          </div>
+        </div>
+        <p class="wwd-body">Community is at the heart of Nextgen. We do life together through small groups, hangouts, and shared meals that feel like family.</p>
+      </div>
+      <div class="wwd-card fade-up" style="transition-delay:0.3s">
+        <div class="wwd-img-wrap">
+          <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20250612-164322550.jpg" alt="Discipleship" class="wwd-img" />
+          <div class="wwd-img-overlay"></div>
+          <div class="wwd-label-over">
+            <p class="wwd-tag">Growth</p>
+            <p class="wwd-name">Discipleship</p>
+          </div>
+        </div>
+        <p class="wwd-body">We invest deeply in each student through one-on-one mentorship and small group discipleship, helping them grow into mature followers of Christ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GET INVOLVED ─── -->
+<section class="section fill-light" id="get-involved">
+  <div class="wrapper">
+    <p class="about-label fade-up">Get Involved</p>
+    <h2 class="h2 fade-up" style="transition-delay:0.05s; margin-bottom:3rem">Join us this Sunday</h2>
+
+    <div class="tab-nav fade-up" style="transition-delay:0.1s">
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-service')">Sunday Service</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-connect')">Connect</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-serve')">Serve</button>
+    </div>
+
+    <div id="tab-service" class="tab-pane active">
+      <div class="gi-grid">
+        <div class="gi-card">
+          <div class="gi-img-wrap">
+            <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/hrn-sunday-banner-002_orig.png" alt="Sunday Service" class="gi-img" style="object-fit:cover;background:#0f1f35" />
+          </div>
+          <div class="gi-body">
+            <p class="gi-tag">Every Sunday · 11:00am</p>
+            <h3 class="gi-title">English Sunday Service</h3>
+            <p class="gi-desc">Join us every Sunday morning for a time of worship, community, and the teaching of God's Word. Everyone is welcome — whether you've been coming for years or it's your very first time.</p>
+            <a href="#" class="gi-link">Plan your visit →</a>
+          </div>
+        </div>
+        <div class="gi-card">
+          <div class="gi-img-wrap" style="background: var(--brand-navy); display:flex; align-items:center; justify-content:center; padding:2rem;">
+            <div style="color:white;text-align:center">
+              <p style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.6;margin-bottom:0.75rem">Location</p>
+              <p style="font-size:1.1rem;font-weight:700;line-height:1.5">340 W Commonwealth Ave<br>Fullerton, CA 92832</p>
+              <p style="font-size:0.85rem;opacity:0.6;margin-top:0.75rem">626.688.9895</p>
+            </div>
+          </div>
+          <div class="gi-body">
+            <p class="gi-tag">Location &amp; Contact</p>
+            <h3 class="gi-title">Find Us in Fullerton</h3>
+            <p class="gi-desc">We meet at 340 W Commonwealth Ave, Fullerton, CA 92832. Parking is available on site. If you have any questions, feel free to reach out to us directly.</p>
+            <a href="https://maps.google.com/?q=340+W+Commonwealth+Ave+Fullerton+CA+92832" target="_blank" class="gi-link">Get Directions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-connect" class="tab-pane">
+      <div class="gi-grid">
+        <div class="gi-card">
+          <div class="gi-img-wrap">
+            <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20251019-214156933.jpg" alt="Small Groups" class="gi-img" />
+          </div>
+          <div class="gi-body">
+            <p class="gi-tag">Community</p>
+            <h3 class="gi-title">Small Groups</h3>
+            <p class="gi-desc">Connect with other students in a smaller setting for Bible study, prayer, and real friendship. Small groups meet throughout the week.</p>
+            <a href="#" class="gi-link">Learn More →</a>
+          </div>
+        </div>
+        <div class="gi-card">
+          <div class="gi-img-wrap">
+            <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/kakaotalk-20250612-164057069_orig.jpg" alt="Youth Events" class="gi-img" />
+          </div>
+          <div class="gi-body">
+            <p class="gi-tag">Events</p>
+            <h3 class="gi-title">Youth Gatherings</h3>
+            <p class="gi-desc">From game nights to retreats, we host regular events throughout the year designed to help students build lasting friendships and grow in faith.</p>
+            <a href="#" class="gi-link">View Events →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-serve" class="tab-pane">
+      <div class="gi-grid">
+        <div class="gi-card">
+          <div class="gi-img-wrap">
+            <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/kakaotalk-20250612-165049691_orig.jpg" alt="Serve" class="gi-img" />
+          </div>
+          <div class="gi-body">
+            <p class="gi-tag">Volunteer</p>
+            <h3 class="gi-title">Serve with Nextgen</h3>
+            <p class="gi-desc">Do you have a heart for the next generation? We are always looking for adults who want to invest in students through mentoring, leading small groups, or serving on Sunday mornings.</p>
+            <a href="#" class="gi-link">Get in Touch →</a>
+          </div>
+        </div>
+        <div class="gi-card">
+          <div class="gi-img-wrap">
+            <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20250612-164322550.jpg" alt="Leadership" class="gi-img" />
+          </div>
+          <div class="gi-body">
+            <p class="gi-tag">Leadership</p>
+            <h3 class="gi-title">Student Leaders</h3>
+            <p class="gi-desc">We believe students are not just the church of tomorrow — they are the church of today. We empower students to take ownership and lead within the community.</p>
+            <a href="#" class="gi-link">Join the Team →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OUR STORIES ─── -->
+<section class="stories-section">
+  <div class="wrapper">
+    <div class="stories-header fade-up">
+      <p class="section-eyebrow">Our Stories</p>
+      <h2 class="h2" style="color:var(--white)">Life in the Nextgen community</h2>
+    </div>
+    <div class="stories-grid fade-up" style="transition-delay:0.1s">
+      <div class="story-card">
+        <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20251019-214156933.jpg" alt="Nextgen community" class="story-img" />
+        <div class="story-overlay"></div>
+      </div>
+      <div class="story-card">
+        <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/kakaotalk-20250612-164057069_orig.jpg" alt="Nextgen worship" class="story-img" />
+        <div class="story-overlay"></div>
+      </div>
+      <div class="story-card">
+        <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/kakaotalk-20250612-165049691_orig.jpg" alt="Nextgen fellowship" class="story-img" />
+        <div class="story-overlay"></div>
+      </div>
+      <div class="story-card">
+        <img src="https://www.somnamu.org/uploads/5/9/2/3/59236071/published/kakaotalk-20250612-164322550.jpg" alt="Nextgen gathering" class="story-img" />
+        <div class="story-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="section fill-light" id="faq">
+  <div class="wrapper">
+    <div style="max-width:720px">
+      <p class="about-label fade-up">FAQ</p>
+      <h2 class="h2 fade-up" style="transition-delay:0.05s">Common Questions</h2>
+      <div class="faq-list fade-up" style="transition-delay:0.1s">
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>When and where do you meet?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="white" stroke-width="1.5" fill="none"/></svg>
+            </span>
+          </div>
+          <div class="faq-a">We meet every Sunday at <strong>11:00am</strong> at <strong>340 W Commonwealth Ave, Fullerton, CA 92832</strong>. Parking is available on-site. We'd love to see you there!</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Who is Nextgen for?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="white" stroke-width="1.5" fill="none"/></svg>
+            </span>
+          </div>
+          <div class="faq-a">Nextgen is our English-speaking ministry for students and young adults of all ages. Whether you're in middle school, high school, or college — you are welcome here. We have a heart for every student to discover who they are in Christ.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do I need to be Korean to attend?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="white" stroke-width="1.5" fill="none"/></svg>
+            </span>
+          </div>
+          <div class="faq-a">Not at all! Nextgen is an English-speaking ministry and is open to everyone regardless of cultural background. We are a diverse community united by our faith in Jesus Christ.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>What can I expect on my first Sunday?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="white" stroke-width="1.5" fill="none"/></svg>
+            </span>
+          </div>
+          <div class="faq-a">You can expect a warm welcome, contemporary worship music, and a relevant message from God's Word. We want you to feel at home from the moment you arrive. Come as you are!</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>How can I get more connected?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="white" stroke-width="1.5" fill="none"/></svg>
+            </span>
+          </div>
+          <div class="faq-a">The best first step is simply showing up on a Sunday! After service, our team would love to connect with you. You can also reach us by phone at <strong>626.688.9895</strong>.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+  <div class="wrapper">
+    <div class="fade-up">
+      <p class="cta-eyebrow">You're Invited</p>
+      <h2 class="cta-heading">Come and Worship With Us</h2>
+      <p class="cta-body">Every Sunday at 11:00am in Fullerton, CA — we'd love to welcome you into our community. Everyone join us!</p>
+      <div class="button-group" style="justify-content:center">
+        <a href="/visit" class="button white">Plan Your Visit</a>
+        <a href="https://maps.google.com/?q=340+W+Commonwealth+Ave+Fullerton+CA+92832" target="_blank" class="button white ghost">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="wrapper">
+    <div class="footer-top">
+      <div class="footer-logo-wrap">
+        <svg class="footer-logo-mark" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 1L38 11.5V34.5L20 45L2 34.5V11.5L20 1Z" fill="white" opacity="0.6"/>
+        </svg>
+        <div>
+          <div class="footer-wordmark">Cotton Tree Church</div>
+          <div class="footer-tagline">솜나무 교회 · Fullerton, CA</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <p style="font-size:0.82rem;opacity:0.5;margin-bottom:0.3rem">340 W Commonwealth Ave</p>
+        <p style="font-size:0.82rem;opacity:0.5;margin-bottom:0.3rem">Fullerton, CA 92832</p>
+        <p style="font-size:0.82rem;opacity:0.5">626.688.9895</p>
+      </div>
+    </div>
+    <hr class="footer-divider" />
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Cotton Tree Church. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="/" class="footer-link">Home</a>
+        <a href="/worship-ministry" class="footer-link">Worship &amp; Ministry</a>
+        <a href="/nextgen.html" class="footer-link">Nextgen</a>
+        <a href="/visit" class="footer-link">Visit</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hero animation
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const el = document.getElementById('heroText');
+      if (el) { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }
+    }, 200);
+  });
+
+  // Mobile nav
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // Fade-up observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.05, rootMargin: '0px 0px 100px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  // Fallback: reveal all after delay
+  setTimeout(() => { document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible')); }, 800);
+
+  // Tabs
+  function switchTab(e, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
